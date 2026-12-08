@@ -1,0 +1,24 @@
+model_list:
+  # One fixed alias per provider; the adapter selects it with AI_EVAL_PROVIDER.
+  - model_name: wisnusite-eval
+    litellm_params:
+      model: os.environ/OPENAI_EVAL_MODEL
+      api_key: os.environ/OPENAI_API_KEY
+  - model_name: wisnusite-eval-claude
+    litellm_params:
+      model: os.environ/ANTHROPIC_EVAL_MODEL
+      api_key: os.environ/ANTHROPIC_API_KEY
+  - model_name: wisnusite-eval-gemini
+    litellm_params:
+      model: os.environ/GEMINI_EVAL_MODEL
+      api_key: os.environ/GEMINI_API_KEY
+litellm_settings:
+  drop_params: false
+  num_retries: 0
+  request_timeout: 60
+  telemetry: false
+router_settings:
+  num_retries: 0
+  fallbacks: []
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY

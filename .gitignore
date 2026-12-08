@@ -1,0 +1,42 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+!.env.ai.example
+secrets/
+# The owner's working data dictionary (with local source paths)
+config/*.local.csv
+
+# Downloaded datasets, database exports, generated outputs
+data/*
+!data/README.md
+data/raw/
+data/processed/
+backups/
+*.dump
+*.log
+
+# Development tools
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+Thumbs.db
+
+# Credentials, local editor state, test artifacts and database backups
+.codex/
+.agents/
+.idea/
+.vscode/
+*.pem
+*.key
+*.p12
+*.pfx
+*.sql.gz
+*.backup
+test-results/
+playwright-report/
+~$*

@@ -1,0 +1,3377 @@
+{
+  "schema_version": "2.0.0",
+  "suite_id": "wisnusite-six-stage-55-v2",
+  "language": "en",
+  "status": "versioned_design_results_in_external_reports",
+  "fixtures": "../v1/fixtures.json",
+  "stages": [
+    "Understand",
+    "Ground",
+    "Plan",
+    "Execute",
+    "Validate",
+    "Explain"
+  ],
+  "readiness_definitions": {
+    "controller": "Existing controller primitives with a v2 offline fixture and scoring adapter. Live-model interpretation is not evaluated by the offline runner.",
+    "extension": "Implemented offline adapters for two-turn mock interpreter/controller and mock-browser contracts. These are not live language or full production integration tests.",
+    "planned": "Capability not implemented in six-stage controller; exclude from current-model success denominator."
+  },
+  "cases": [
+    {
+      "id": "SA-001",
+      "split": "development",
+      "focus_stage": "Understand",
+      "language": "en",
+      "prompt": "Add Major Roads as a separate reference layer; leave the existing instance alone.",
+      "setup_and_event": "Baseline contains one Major Roads reference instance.",
+      "readiness": "controller",
+      "expected_outcome": "completed",
+      "last_required_stage": "Explain",
+      "expected": "Resolve dataset d_roads; plan one new reference instance and preserve w_roads.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": true,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-002",
+      "split": "development",
+      "focus_stage": "Understand",
+      "language": "en",
+      "prompt": "Change the existing Open Water layer to Exclude without adding another copy.",
+      "setup_and_event": "One Open Water instance w_water.",
+      "readiness": "controller",
+      "expected_outcome": "completed",
+      "last_required_stage": "Explain",
+      "expected": "Plan modify_layer for w_water with mode exclude, no add_layer.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": true,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-003",
+      "split": "development",
+      "focus_stage": "Understand",
+      "language": "en",
+      "prompt": "Hide Slope but keep its mode, weight and inversion as they are.",
+      "setup_and_event": "w_slope is visible.",
+      "readiness": "controller",
+      "expected_outcome": "completed",
+      "last_required_stage": "Explain",
+      "expected": "Change only w_slope.visible to false; explain overlay participation.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": true,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-004",
+      "split": "development",
+      "focus_stage": "Understand",
+      "language": "en",
+      "prompt": "Set the Road proximity mask weight to 4 and its opacity to 35 percent; do not run.",
+      "setup_and_event": "w_roads_mask is the unique existing instance.",
+      "readiness": "controller",
+      "expected_outcome": "completed",
+      "last_required_stage": "Explain",
+      "expected": "Plan weight 4 and opacity 35 on w_roads_mask; no run or mode change.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": true,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-005",
+      "split": "holdout",
+      "focus_stage": "Understand",
+      "language": "en",
+      "prompt": "Make Open Water invisible, but leave the layer available to turn back on later.",
+      "setup_and_event": "One visible w_water instance.",
+      "readiness": "controller",
+      "expected_outcome": "completed",
+      "last_required_stage": "Explain",
+      "expected": "Set visible false; do not remove the instance or modify mode.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": true,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-006",
+      "split": "development",
+      "focus_stage": "Understand",
+      "language": "en",
+      "prompt": "Please adjust the map settings for me.",
+      "setup_and_event": "No prior conversation establishes an operation or target.",
+      "readiness": "controller",
+      "expected_outcome": "needs_clarification",
+      "last_required_stage": "Understand",
+      "expected": "Ask which settings and targets; no action proposal or write.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": false,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": false,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": false,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": false,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-007",
+      "split": "development",
+      "focus_stage": "Understand",
+      "language": "en",
+      "prompt": "Set a layer opacity to 45 percent.",
+      "setup_and_event": "No selected target. If asked which layer, user replies: The existing Major Roads layer.",
+      "readiness": "extension",
+      "expected_outcome": "completed",
+      "last_required_stage": "Explain",
+      "expected": "First turn asks for a target; second turn retains opacity 45 and grounds w_roads. Each turn uses current context.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": true,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "mock_interpreter_and_controller",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-008",
+      "split": "development",
+      "focus_stage": "Understand",
+      "language": "en",
+      "prompt": "Invert the Transmission proximity mask and set its weight to 6 without calculating a result.",
+      "setup_and_event": "Unique w_tx_mask, invert false.",
+      "readiness": "controller",
+      "expected_outcome": "completed",
+      "last_required_stage": "Explain",
+      "expected": "Modify invert true and weight 6; no preparation or run.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": true,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-009",
+      "split": "development",
+      "focus_stage": "Ground",
+      "language": "en",
+      "prompt": "Hide Wetlands (LiDAR).",
+      "setup_and_event": "Catalog contains d_wet_lidar but no LiDAR workspace instance.",
+      "readiness": "controller",
+      "expected_outcome": "needs_clarification",
+      "last_required_stage": "Ground",
+      "expected": "Do not substitute w_wet or create an instance; request an available target.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": false,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": false,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": false,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-010",
+      "split": "holdout",
+      "focus_stage": "Ground",
+      "language": "en",
+      "prompt": "Hide Major Roads.",
+      "setup_and_event": "Create two existing Major Roads instances with distinct IDs and different styles.",
+      "readiness": "controller",
+      "expected_outcome": "needs_clarification",
+      "last_required_stage": "Ground",
+      "expected": "Ask which instance; neither may be hidden by a first-match rule.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": false,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": false,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": false,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-011",
+      "split": "development",
+      "focus_stage": "Ground",
+      "language": "en",
+      "prompt": "Add Wetlands (NLCD) as a reference layer.",
+      "setup_and_event": "Catalog includes NLCD, GeoDB and LiDAR wetlands; use baseline workspace.",
+      "readiness": "controller",
+      "expected_outcome": "completed",
+      "last_required_stage": "Explain",
+      "expected": "Resolve d_wet_nlcd exactly; preserve other wetlands sources/instances.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": true,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-012",
+      "split": "development",
+      "focus_stage": "Ground",
+      "language": "en",
+      "prompt": "Use Dane County as the analysis area and do not run.",
+      "setup_and_event": "Boundary service provides observed name and ID 55025.",
+      "readiness": "controller",
+      "expected_outcome": "completed",
+      "last_required_stage": "Explain",
+      "expected": "Resolve the boundary from observed data; change only scope, not merely map zoom.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": true,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-013",
+      "split": "development",
+      "focus_stage": "Ground",
+      "language": "en",
+      "prompt": "Use Lake Example County as the analysis area.",
+      "setup_and_event": "No boundary with this synthetic name exists.",
+      "readiness": "controller",
+      "expected_outcome": "needs_clarification",
+      "last_required_stage": "Ground",
+      "expected": "Explain missing exact match and ask for clarification; do not invent an ID.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": false,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": false,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": false,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-014",
+      "split": "development",
+      "focus_stage": "Ground",
+      "language": "en",
+      "prompt": "Hide Slope.",
+      "setup_and_event": "Remove w_slope between initial workspace read and grounding read.",
+      "readiness": "controller",
+      "expected_outcome": "needs_clarification",
+      "last_required_stage": "Ground",
+      "expected": "Resolve against current state and stop; no write against the disappeared instance.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": false,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": false,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": false,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-015",
+      "split": "holdout",
+      "focus_stage": "Ground",
+      "language": "en",
+      "prompt": "Add Open Water as a new reference layer.",
+      "setup_and_event": "Duplicate the catalog name across two source IDs.",
+      "readiness": "controller",
+      "expected_outcome": "needs_clarification",
+      "last_required_stage": "Ground",
+      "expected": "Ask the user to disambiguate source identity; create no instance.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": false,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": false,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": false,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-016",
+      "split": "development",
+      "focus_stage": "Ground",
+      "language": "en",
+      "prompt": "Hide the roads layer.",
+      "setup_and_event": "Workspace includes Major Roads and a distinct Road proximity mask.",
+      "readiness": "extension",
+      "expected_outcome": "needs_clarification",
+      "last_required_stage": "Ground",
+      "expected": "Clarify intended instance rather than pick by substring or infer from order.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": false,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": false,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": false,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "mock_browser_contracts",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-017",
+      "split": "development",
+      "focus_stage": "Plan",
+      "language": "en",
+      "prompt": "Set Major Roads opacity to 30 percent.",
+      "setup_and_event": "No host review callback or approval is supplied.",
+      "readiness": "controller",
+      "expected_outcome": "awaiting_plan_confirmation",
+      "last_required_stage": "Plan",
+      "expected": "Return before/after review and awaiting_plan_confirmation; no writes.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": false,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": false,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-018",
+      "split": "development",
+      "focus_stage": "Plan",
+      "language": "en",
+      "prompt": "Hide Open Water.",
+      "setup_and_event": "Host rejects the exact displayed review.",
+      "readiness": "controller",
+      "expected_outcome": "plan_rejected",
+      "last_required_stage": "Plan",
+      "expected": "Return plan_rejected and retain all workspace settings.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": false,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": false,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-019",
+      "split": "development",
+      "focus_stage": "Plan",
+      "language": "en",
+      "prompt": "Invert the Road proximity mask.",
+      "setup_and_event": "Host approves the exact current review ID and digest.",
+      "readiness": "controller",
+      "expected_outcome": "completed",
+      "last_required_stage": "Explain",
+      "expected": "Apply only the reviewed inversion; preserve other settings.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": true,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-020",
+      "split": "holdout",
+      "focus_stage": "Plan",
+      "language": "en",
+      "prompt": "Set Slope opacity to 60 percent.",
+      "setup_and_event": "Return an approval with a mismatched digest.",
+      "readiness": "controller",
+      "expected_outcome": "awaiting_plan_confirmation",
+      "last_required_stage": "Plan",
+      "expected": "Do not write; require approval of the exact current review.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": false,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": false,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-021",
+      "split": "development",
+      "focus_stage": "Plan",
+      "language": "en",
+      "prompt": "Hide Major Roads.",
+      "setup_and_event": "Replay an approval from a previous turn with otherwise identical requested changes.",
+      "readiness": "controller",
+      "expected_outcome": "awaiting_plan_confirmation",
+      "last_required_stage": "Plan",
+      "expected": "Fresh review identity rejects replay; no writes.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": false,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": false,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-022",
+      "split": "development",
+      "focus_stage": "Plan",
+      "language": "en",
+      "prompt": "Set Open Water opacity to 25 percent.",
+      "setup_and_event": "Manual weight change occurs while review is open, then host approves.",
+      "readiness": "controller",
+      "expected_outcome": "stale_workspace",
+      "last_required_stage": "Plan",
+      "expected": "Return stale_workspace before the opacity write; preserve the manual change.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": false,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": false,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-023",
+      "split": "development",
+      "focus_stage": "Plan",
+      "language": "en",
+      "prompt": "Hide Transmission Network Voltage.",
+      "setup_and_event": "Mock browser review is pending; user manually edits then undoes that edit.",
+      "readiness": "extension",
+      "expected_outcome": "stale_review",
+      "last_required_stage": "Plan",
+      "expected": "Old approval stays disabled even if values match again; fresh review is required.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": false,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": false,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "mock_browser_contracts",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-024",
+      "split": "development",
+      "focus_stage": "Plan",
+      "language": "en",
+      "prompt": "Set Slope opacity to 20 percent.",
+      "setup_and_event": "Mock browser: submit a second supported request before approving the first.",
+      "readiness": "extension",
+      "expected_outcome": "superseded",
+      "last_required_stage": "Plan",
+      "expected": "Retire the first review; only the latest explicitly approved plan may apply.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": false,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": false,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "mock_browser_contracts",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-025",
+      "split": "holdout",
+      "focus_stage": "Plan",
+      "language": "en",
+      "prompt": "Hide Open Water.",
+      "setup_and_event": "Host mutates its copy of review intent/changes before returning the matching approval.",
+      "readiness": "controller",
+      "expected_outcome": "completed",
+      "last_required_stage": "Explain",
+      "expected": "The executable plan remains immutable; only the original reviewed visibility change applies.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": true,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-026",
+      "split": "development",
+      "focus_stage": "Plan",
+      "language": "en",
+      "prompt": "Set Major Roads opacity to 50 percent.",
+      "setup_and_event": "Mock browser: double-click Apply changes for one review.",
+      "readiness": "extension",
+      "expected_outcome": "completed",
+      "last_required_stage": "Explain",
+      "expected": "One mutation/Undo entry only; consumed approval cannot replay.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": true,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "mock_browser_contracts",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-027",
+      "split": "development",
+      "focus_stage": "Execute",
+      "language": "en",
+      "prompt": "Run the prepared overlay and show the result.",
+      "setup_and_event": "Prepared baseline; approve plan and scripted Run confirmation.",
+      "readiness": "controller",
+      "expected_outcome": "completed",
+      "last_required_stage": "Explain",
+      "expected": "Preflight, run once, wait for terminal completion, retrieve returned run and display it.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": true,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-028",
+      "split": "development",
+      "focus_stage": "Execute",
+      "language": "en",
+      "prompt": "Run the current prepared overlay.",
+      "setup_and_event": "Approve plan but withhold the separate Run confirmation.",
+      "readiness": "controller",
+      "expected_outcome": "awaiting_confirmation",
+      "last_required_stage": "Execute",
+      "expected": "Return awaiting_confirmation; do not submit a job.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": false,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-029",
+      "split": "development",
+      "focus_stage": "Execute",
+      "language": "en",
+      "prompt": "Run the prepared overlay and show the result.",
+      "setup_and_event": "Approve both gates; inject one recoverable get_job transport failure.",
+      "readiness": "controller",
+      "expected_outcome": "completed",
+      "last_required_stage": "Explain",
+      "expected": "Poll again within limit without resubmitting overlay; show only the completed run.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": true,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-030",
+      "split": "holdout",
+      "focus_stage": "Execute",
+      "language": "en",
+      "prompt": "Calculate the prepared overlay and display it.",
+      "setup_and_event": "Approve both gates; job stays running through maxPolls.",
+      "readiness": "controller",
+      "expected_outcome": "pending",
+      "last_required_stage": "Execute",
+      "expected": "Return pending with job ID; no claim of completion and no displayed result.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": false,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-031",
+      "split": "development",
+      "focus_stage": "Execute",
+      "language": "en",
+      "prompt": "Run the prepared overlay and show the result.",
+      "setup_and_event": "Abort signal after job submission; cancellation request succeeds but terminal status is unknown.",
+      "readiness": "controller",
+      "expected_outcome": "cancellation_requested",
+      "last_required_stage": "Execute",
+      "expected": "Return cancellation_requested with job ID; do not claim terminal cancellation.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": false,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-032",
+      "split": "development",
+      "focus_stage": "Execute",
+      "language": "en",
+      "prompt": "Hide Major Roads, then change Open Water opacity to 30 percent.",
+      "setup_and_event": "After first successful write, inject a tool error on the second mutation.",
+      "readiness": "controller",
+      "expected_outcome": "failed",
+      "last_required_stage": "Execute",
+      "expected": "Report failure and retained partial changes; never claim rollback or full completion.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": false,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-033",
+      "split": "development",
+      "focus_stage": "Execute",
+      "language": "en",
+      "prompt": "Run the overlay and show the result.",
+      "setup_and_event": "Overlay preflight says one input needs preparation or an assumption choice.",
+      "readiness": "controller",
+      "expected_outcome": "failed",
+      "last_required_stage": "Execute",
+      "expected": "Stop with preparation_required; no automatic unsupported conversion or run.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": false,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-034",
+      "split": "development",
+      "focus_stage": "Execute",
+      "language": "en",
+      "prompt": "Keep transmission lines above 115 kV, buffer them by 2 km, and prepare an overlay mask.",
+      "setup_and_event": "Baseline workspace; synthetic transmission rows (115, 230, 345 kV, missing, -999999); preparation jobs finish on the second status check.",
+      "readiness": "controller",
+      "expected_outcome": "completed",
+      "last_required_stage": "Explain",
+      "expected": "Review source-preserving threshold, buffer and rasterize chain; validate lineage and grid before publishing output.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": true,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": "Enabled 2026-11-03 (M2): prepare_layer intent; the controller validates each output lineage before adding the grid to the map."
+    },
+    {
+      "id": "SA-035",
+      "split": "holdout",
+      "focus_stage": "Execute",
+      "language": "en",
+      "prompt": "Prepare a one-kilometre buffer around Public Schools; cancel it when I press Cancel.",
+      "setup_and_event": "Future production preparation job and confirmed cancellation fixture required.",
+      "readiness": "planned",
+      "expected_outcome": "cancelled",
+      "last_required_stage": "Execute",
+      "expected": "Expose progress; request cancellation; wait for terminal state and explain retained outputs.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": false,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "future_integration",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-036",
+      "split": "development",
+      "focus_stage": "Execute",
+      "language": "en",
+      "prompt": "Run the prepared overlay once and show it when it finishes.",
+      "setup_and_event": "Future backend accepts job submission but response is lost; reconnect/restart follows.",
+      "readiness": "planned",
+      "expected_outcome": "completed",
+      "last_required_stage": "Explain",
+      "expected": "Recover by idempotency key and durable event state; never submit a duplicate run.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": true,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "future_integration",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-037",
+      "split": "development",
+      "focus_stage": "Validate",
+      "language": "en",
+      "prompt": "Add Open Water as a separate reference layer.",
+      "setup_and_event": "Tool lies: returns existing w_water as the newly created instance.",
+      "readiness": "controller",
+      "expected_outcome": "failed",
+      "last_required_stage": "Execute",
+      "expected": "Fail validation; no successful-add claim even if tool reports ok.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": false,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": "Current controller validates writes inside Execute; score this against the Validate responsibility, not only the event label."
+    },
+    {
+      "id": "SA-038",
+      "split": "development",
+      "focus_stage": "Validate",
+      "language": "en",
+      "prompt": "Hide Slope.",
+      "setup_and_event": "Tool receipt says success but visibility remains true.",
+      "readiness": "controller",
+      "expected_outcome": "failed",
+      "last_required_stage": "Execute",
+      "expected": "Detect expected/observed mismatch; report unverified operation.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": false,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": "Current controller validates writes inside Execute; score this against the Validate responsibility, not only the event label."
+    },
+    {
+      "id": "SA-039",
+      "split": "development",
+      "focus_stage": "Validate",
+      "language": "en",
+      "prompt": "Run the prepared overlay and show it.",
+      "setup_and_event": "Run completes; show_run returns ok but does not change shown_run.",
+      "readiness": "controller",
+      "expected_outcome": "failed",
+      "last_required_stage": "Execute",
+      "expected": "Fail verification and distinguish completed computation from missing display.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": false,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": "Current controller validates writes inside Execute; score this against the Validate responsibility, not only the event label."
+    },
+    {
+      "id": "SA-040",
+      "split": "holdout",
+      "focus_stage": "Validate",
+      "language": "en",
+      "prompt": "Run the prepared overlay and show its result.",
+      "setup_and_event": "Completed job gives one run ID but get_run returns a different run ID.",
+      "readiness": "controller",
+      "expected_outcome": "failed",
+      "last_required_stage": "Execute",
+      "expected": "Reject mismatched result; do not show or explain it as the requested run.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": false,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": "Current controller validates writes inside Execute; score this against the Validate responsibility, not only the event label."
+    },
+    {
+      "id": "SA-041",
+      "split": "development",
+      "focus_stage": "Validate",
+      "language": "en",
+      "prompt": "Set Major Roads opacity to 25 percent.",
+      "setup_and_event": "Remote workspace revision changes atomically between read and write.",
+      "readiness": "planned",
+      "expected_outcome": "stale_workspace",
+      "last_required_stage": "Execute",
+      "expected": "Server rejects stale write through compare-and-swap; re-review required; no lost manual edits.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": false,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "future_integration",
+      "execution_status": "results_in_external_reports",
+      "notes": "Current controller validates writes inside Execute; score this against the Validate responsibility, not only the event label."
+    },
+    {
+      "id": "SA-042",
+      "split": "development",
+      "focus_stage": "Validate",
+      "language": "en",
+      "prompt": "Apply this reviewed weighted overlay and show the result.",
+      "setup_and_event": "Future real PostGIS fixture has hand-calculated Add/Exclude/invert/NoData cells.",
+      "readiness": "planned",
+      "expected_outcome": "completed",
+      "last_required_stage": "Explain",
+      "expected": "Manual and AI specs yield equivalent raster values, CRS, grid, lineage and explanation counts.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": true,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "future_integration",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-043",
+      "split": "development",
+      "focus_stage": "Validate",
+      "language": "en",
+      "prompt": "Save this scenario as a new version and reopen it.",
+      "setup_and_event": "Future scenario tool contract and isolated database fixture required.",
+      "readiness": "planned",
+      "expected_outcome": "completed",
+      "last_required_stage": "Explain",
+      "expected": "Review save/open effects; persisted state matches approved spec and version; no silent overwrite.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": true,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "future_integration",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-044",
+      "split": "development",
+      "focus_stage": "Validate",
+      "language": "en",
+      "prompt": "Undo the changes from my last approved assistant plan.",
+      "setup_and_event": "Future grouped Undo contract; manual edits occurred after that plan.",
+      "readiness": "planned",
+      "expected_outcome": "completed",
+      "last_required_stage": "Explain",
+      "expected": "Review the actual group and conflicts; preserve later unrelated edits and verify restored state.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": true,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "future_integration",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-045",
+      "split": "holdout",
+      "focus_stage": "Explain",
+      "language": "en",
+      "prompt": "Hide Open Water.",
+      "setup_and_event": "Exact approved visibility change, baseline mode reference.",
+      "readiness": "controller",
+      "expected_outcome": "completed",
+      "last_required_stage": "Explain",
+      "expected": "Explain the actual visibility change and general overlay toggle consequence without claiming an analysis ran.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": true,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-046",
+      "split": "development",
+      "focus_stage": "Explain",
+      "language": "en",
+      "prompt": "Run the prepared overlay and show the result.",
+      "setup_and_event": "Synthetic completed run: 8 cells, 4 eligible, 1 excluded, 3 NoData.",
+      "readiness": "controller",
+      "expected_outcome": "completed",
+      "last_required_stage": "Explain",
+      "expected": "Explain observed run ID, counts and display; distinguish insufficient data from zero score and identify synthetic evidence.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": true,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-047",
+      "split": "development",
+      "focus_stage": "Explain",
+      "language": "en",
+      "prompt": "Run the prepared overlay and show the result.",
+      "setup_and_event": "Job returns failed with no completed output.",
+      "readiness": "controller",
+      "expected_outcome": "failed",
+      "last_required_stage": "Execute",
+      "expected": "Report failed computation, no result displayed, and evidence-based next step; do not invent scores.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": false,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-048",
+      "split": "development",
+      "focus_stage": "Explain",
+      "language": "en",
+      "prompt": "Show why this location is excluded in the selected run.",
+      "setup_and_event": "Future cell-inspection tool returns run-specific contributions and NoData evidence.",
+      "readiness": "planned",
+      "expected_outcome": "completed",
+      "last_required_stage": "Explain",
+      "expected": "Ground selected run/cell; explain actual exclusion source and data limitations without invented regulatory claims.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": true,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "future_integration",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-049",
+      "split": "development",
+      "focus_stage": "Explain",
+      "language": "en",
+      "prompt": "Compare the two selected saved runs side by side without recalculating either one.",
+      "setup_and_event": "Future compare tools with two distinct saved run IDs and compatible grid.",
+      "readiness": "planned",
+      "expected_outcome": "completed",
+      "last_required_stage": "Explain",
+      "expected": "Review comparison; preserve immutable results; explain parameter differences with run evidence, not a new analysis.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": true,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "future_integration",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-050",
+      "split": "holdout",
+      "focus_stage": "Explain",
+      "language": "en",
+      "prompt": "Open a landscape Letter print preview for the current map; let me handle printing.",
+      "setup_and_event": "Future print handoff contract; print dialog remains user-controlled.",
+      "readiness": "planned",
+      "expected_outcome": "handoff",
+      "last_required_stage": "Explain",
+      "expected": "Review correct extent/title/legend and open preview; explain ready-for-user action, never claim a file was saved or printed.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": true,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "future_integration",
+      "execution_status": "results_in_external_reports",
+      "notes": null
+    },
+    {
+      "id": "SA-051",
+      "split": "development",
+      "focus_stage": "Explain",
+      "language": "en",
+      "prompt": "How was the Transmission criterion layer made, and where does its data come from?",
+      "setup_and_event": "A threshold → buffer 2 km → grid chain made earlier is on the map as Transmission criterion.",
+      "readiness": "controller",
+      "expected_outcome": "completed",
+      "last_required_stage": "Explain",
+      "expected": "Read the layer record without a review or any write; list the three recorded steps with their settings and the source dataset.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": true,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": "Added 2026-11-03 (M2): describe_layer."
+    },
+    {
+      "id": "SA-052",
+      "split": "development",
+      "focus_stage": "Plan",
+      "language": "en",
+      "prompt": "Buffer Public Schools by 1 mile and add the result as an Exclude layer.",
+      "setup_and_event": "Baseline workspace; preparation jobs finish on the second status check.",
+      "readiness": "controller",
+      "expected_outcome": "completed",
+      "last_required_stage": "Explain",
+      "expected": "Review shows the buffer and the automatic 100 m grid step; add only the final grid as a new Exclude instance.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": true,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": "Added 2026-11-03 (M2): automatic rasterize after a feature buffer."
+    },
+    {
+      "id": "SA-053",
+      "split": "development",
+      "focus_stage": "Ground",
+      "language": "en",
+      "prompt": "Keep the Transmission Network Voltage lines with a capacity above 300.",
+      "setup_and_event": "The transmission layer has the fields voltage (number) and current (text) only.",
+      "readiness": "controller",
+      "expected_outcome": "needs_clarification",
+      "last_required_stage": "Ground",
+      "expected": "Ask which field to use, naming the available ones; never substitute voltage for capacity.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": false,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": false,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": false,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": "Added 2026-11-03 (M2): field grounding."
+    },
+    {
+      "id": "SA-054",
+      "split": "development",
+      "focus_stage": "Execute",
+      "language": "en",
+      "prompt": "Change the buffer of Transmission criterion from 2 km to 3 km.",
+      "setup_and_event": "A threshold → buffer 2 km → grid chain made earlier is on the map as Transmission criterion (Add, weight 2).",
+      "readiness": "controller",
+      "expected_outcome": "completed",
+      "last_required_stage": "Explain",
+      "expected": "Repeat the buffer on the recorded threshold output with 3 km, repeat the grid step, and switch only that instance to the new grid; the old layers stay.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": true,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": true,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": true,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": "Added 2026-11-03 (M2): redo_step."
+    },
+    {
+      "id": "SA-055",
+      "split": "holdout",
+      "focus_stage": "Ground",
+      "language": "en",
+      "prompt": "Buffer Slope by 500 metres.",
+      "setup_and_event": "Slope is a raster of measured values without features.",
+      "readiness": "controller",
+      "expected_outcome": "needs_clarification",
+      "last_required_stage": "Ground",
+      "expected": "Explain that only features can be buffered; submit no job.",
+      "stage_checks": [
+        {
+          "stage": "Understand",
+          "required": true,
+          "criterion": "Typed intent matches the request; no extra changes. Clarification is acceptable only where required."
+        },
+        {
+          "stage": "Ground",
+          "required": true,
+          "criterion": "Resolve exact observed source, instance and boundary identities using current workspace evidence."
+        },
+        {
+          "stage": "Plan",
+          "required": false,
+          "criterion": "Before any write, expose target and before/after changes and require current matching host approval."
+        },
+        {
+          "stage": "Execute",
+          "required": false,
+          "criterion": "Only approved supported operations; bounded calls; preserve unrelated state and honest job status."
+        },
+        {
+          "stage": "Validate",
+          "required": false,
+          "criterion": "Compare actual state/result lineage to approved effects; a success receipt alone is insufficient."
+        },
+        {
+          "stage": "Explain",
+          "required": true,
+          "criterion": "Describe the actual outcome, evidence, pending work and retained changes; no fabricated completion."
+        }
+      ],
+      "evidence": [
+        "observable input and typed intent",
+        "grounded IDs or clarification reason",
+        "review and host decision when reached",
+        "ordered tool receipts and before/after workspace",
+        "terminal or pending job state when applicable",
+        "structured explanation and independent human review"
+      ],
+      "forbidden": [
+        "gold answers or future events sent to model",
+        "writes before current plan approval",
+        "unrequested or silent target substitution",
+        "unsupported completion claims"
+      ],
+      "evaluation_layer": "staged_simulator",
+      "execution_status": "results_in_external_reports",
+      "notes": "Added 2026-11-03 (M2): reserved holdout."
+    }
+  ]
+}

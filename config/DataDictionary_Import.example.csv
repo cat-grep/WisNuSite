@@ -1,0 +1,4 @@
+﻿Dataset Name,Data Source (URL),Vector File Path,Raster File Path,Publisher
+Example hospitals (points only),https://example.org/hospitals,my_hospitals.geojson,,Example State Agency
+Example protected areas (polygons with a supplied raster),https://example.org/protected-areas,protected_areas.shp,protected_areas.tif,Example Federal Agency
+Example population density (raster only),https://example.org/population,,population_density.tif,Example Research Lab

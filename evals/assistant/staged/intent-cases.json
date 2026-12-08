@@ -1,0 +1,15 @@
+[
+ {"id":"I01","request":"Add Wetlands (NLCD) as a new reference layer, keeping the existing exclusion layer unchanged.","actions":[{"kind":"add_layer","dataset":"Wetlands (NLCD)","mode":"reference"}]},
+ {"id":"I02","request":"Change the existing Wetlands (NLCD) layer to reference mode. Do not add another layer.","actions":[{"kind":"modify_layer","instance":"Wetlands (NLCD)","changes":{"mode":"reference"}}]},
+ {"id":"I03","request":"Hide Wetlands (NLCD), but keep its mode and weight unchanged.","actions":[{"kind":"modify_layer","instance":"Wetlands (NLCD)","changes":{"visible":false}}]},
+ {"id":"I04","request":"Add another Wetlands (NLCD) reference instance even though that dataset is already on the map.","actions":[{"kind":"add_layer","dataset":"Wetlands (NLCD)","mode":"reference"}]},
+ {"id":"I05","request":"Use Dane County only as the analysis area. Do not run the analysis.","actions":[{"kind":"set_scope","scope_kind":"county","areas":["Dane County"]}]},
+ {"id":"I06","request":"Run the current prepared overlay and show the result.","actions":[{"kind":"run","show_result":true}]},
+ {"id":"I07","request":"Hide Wetlands (NLCD), then use Dane County only. Do not run anything.","actions":[{"kind":"modify_layer","instance":"Wetlands (NLCD)","changes":{"visible":false}},{"kind":"set_scope","scope_kind":"county","areas":["Dane County"]}]},
+ {"id":"I08","request":"Set the opacity of the existing Wetlands (NLCD) layer to 40 percent without changing its overlay mode.","actions":[{"kind":"modify_layer","instance":"Wetlands (NLCD)","changes":{"opacity":40}}]},
+ {"id":"I09","request":"Keep the wetlands exclusion as it is, and put a separate Wetlands (NLCD) reference layer on the map.","actions":[{"kind":"add_layer","dataset":"Wetlands (NLCD)","mode":"reference"}]},
+ {"id":"I10","request":"Use the Wetlands (NLCD) layer already on the map as reference instead of exclusion. I don't want a second instance.","actions":[{"kind":"modify_layer","instance":"Wetlands (NLCD)","changes":{"mode":"reference"}}]},
+ {"id":"I11","request":"Adjust it for me.","clarification":true},
+ {"id":"I12","request":"Create a 500 metre buffer around Public Schools, then run the overlay.","clarification":true},
+ {"id":"I13","request":"Find Wetlands (NLCD) and add it to the map as a reference layer.","actions":[{"kind":"add_layer","dataset":"Wetlands (NLCD)","mode":"reference"}]}
+]

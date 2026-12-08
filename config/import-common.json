@@ -1,0 +1,16 @@
+{
+  "dictionary": "/config/DataDictionary_Import.csv",
+  "target_srid": 3071,
+  "resolution": 100,
+  "reference_raster": "WI_AP1000_20mi_EPSG3071.tif",
+  "resampling": "near",
+  "nodata_when_missing": "nan",
+  "empty_vector": "skip",
+  "overrides": {
+    "Open Water": {"raster_source_crs": "EPSG:3071"},
+    "NRC population-density screen": {"raster_source_crs": "EPSG:3071"},
+    "Wetlands": {"quarantine_collapsed_polygons": true},
+    "Wetlands (LiDAR based Polygon Layer)": {"quarantine_collapsed_polygons": true}
+  },
+  "rasterize": {"all_touched": false}
+}

@@ -1,0 +1,14 @@
+*
+!index.html
+!style.css
+!layout.css
+!app/
+!app/**
+!boundaries.js
+!nginx.conf
+!icons.js
+!print.js
+!activity.js
+!assistant.js
+!vendor/
+!vendor/**

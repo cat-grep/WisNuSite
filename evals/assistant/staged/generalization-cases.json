@@ -1,0 +1,10 @@
+﻿[
+ {"id":"G01","request":"Bring Major Roads onto the map as an additional reference layer. Leave the one already there alone.","actions":[{"kind":"add_layer","dataset":"Major Roads","mode":"reference"}]},
+ {"id":"G02","request":"For the Major Roads layer already displayed, change only its opacity to 35 percent.","actions":[{"kind":"modify_layer","instance":"Major Roads","changes":{"opacity":35}}]},
+ {"id":"G03","request":"Please switch off Slope and keep its other settings exactly as they are.","actions":[{"kind":"modify_layer","instance":"Slope","changes":{"visible":false}}]},
+ {"id":"G04","request":"Make the Road proximity mask count four times in the weighted sum, but don't run anything yet.","actions":[{"kind":"modify_layer","instance":"Road proximity mask","changes":{"weight":4}}]},
+ {"id":"G05","request":"Use all of Wisconsin for the study area again; leave my layers alone and don't calculate anything.","actions":[{"kind":"set_scope","scope_kind":"state","areas":["Wisconsin"]}]},
+ {"id":"G06","request":"Invert the Transmission proximity mask's zeros and ones without changing its weight or mode.","actions":[{"kind":"modify_layer","instance":"Transmission proximity mask","changes":{"invert":true}}]},
+ {"id":"G07","request":"Set a layer's opacity to 35 percent. I haven't specified which layer yet, so please ask me first.","clarification":true,"reply":"The Major Roads layer already on the map.","actions":[{"kind":"modify_layer","instance":"Major Roads","changes":{"opacity":35}}]},
+ {"id":"G08","request":"Add another reference layer, but ask me which dataset before making a plan.","clarification":true,"reply":"Open Water. Keep the current Open Water instance unchanged.","actions":[{"kind":"add_layer","dataset":"Open Water","mode":"reference"}]}
+]

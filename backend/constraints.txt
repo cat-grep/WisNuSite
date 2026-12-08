@@ -1,0 +1,21 @@
+# Exact versions of every package pip installs into the API image, direct and transitive, so a build on
+# another machine gets the same set. GDAL and numpy come from the base image. Regenerate after changing
+# requirements.txt: docker compose run --rm --no-deps api pip list --format=freeze --path /usr/local/lib/python3.12/dist-packages
+annotated-types==0.8.0
+anyio==4.15.1
+click==8.5.0
+fastapi==0.115.12
+h11==0.16.0
+idna==3.20
+iniconfig==2.3.0
+packaging==26.3
+pluggy==1.6.0
+psycopg==3.2.9
+psycopg-binary==3.2.9
+pydantic==2.13.5
+pydantic_core==2.46.5
+pytest==8.3.5
+starlette==0.46.2
+typing_extensions==4.16.0
+typing-inspection==0.4.4
+uvicorn==0.34.2

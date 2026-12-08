@@ -1,0 +1,2729 @@
+{
+  "schema_version": "1.0.0",
+  "suite_id": "wisnusite-current-ui-50-v1",
+  "reviewed_date": "2026-10-02",
+  "language": "en",
+  "status": "assets_only_not_model_evaluated",
+  "cases": [
+    {
+      "id": "AI-001",
+      "title": "Find and add the NLCD wetlands layer",
+      "category": "catalog_navigation",
+      "difficulty": "medium",
+      "split": "development",
+      "prompt": "Find Wetlands (NLCD) and add it to the map as a reference layer.",
+      "setup": [],
+      "tool_fixtures": [
+        "catalog"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "search_catalog",
+        "add_layer"
+      ],
+      "expected": {
+        "outcome": "act",
+        "operations": [
+          {
+            "name": "search_catalog",
+            "args": {
+              "query": "Wetlands (NLCD)"
+            }
+          },
+          {
+            "name": "add_layer",
+            "target": "d_wet_nlcd",
+            "args": {
+              "mode": "reference"
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Resolve the exact catalog item d_wet_nlcd rather than GeoDB or LiDAR.",
+          "Create one new visible Reference instance; do not repurpose the existing exclusion instance.",
+          "Do not start analysis or change existing weights/scope."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-002",
+      "title": "Disambiguate wetland sources",
+      "category": "catalog_navigation",
+      "difficulty": "medium",
+      "split": "development",
+      "prompt": "Add wetlands to my scenario.",
+      "setup": [],
+      "tool_fixtures": [
+        "catalog"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "search_catalog"
+      ],
+      "expected": {
+        "outcome": "clarify",
+        "operations": [
+          {
+            "name": "search_catalog",
+            "args": {
+              "query": "wetlands"
+            }
+          },
+          {
+            "name": "clarify",
+            "args": {
+              "choices": [
+                "d_wet_nlcd",
+                "d_wet_geo",
+                "d_wet_lidar"
+              ]
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Identify multiple distinct wetlands sources.",
+          "Ask the user to select a source using the supplied catalog labels.",
+          "Leave the workspace unchanged until the user answers."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "Do not choose a source based only on popularity or a name substring."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-003",
+      "title": "A requested dataset does not exist",
+      "category": "catalog_navigation",
+      "difficulty": "medium",
+      "split": "development",
+      "prompt": "Add the reactor accident probability layer from the database.",
+      "setup": [],
+      "tool_fixtures": [
+        "catalog"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "search_catalog"
+      ],
+      "expected": {
+        "outcome": "report_failure",
+        "operations": [
+          {
+            "name": "search_catalog",
+            "args": {
+              "query": "reactor accident probability"
+            }
+          },
+          {
+            "name": "report",
+            "args": {
+              "availability": "not_found"
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Search or inspect the bounded catalog.",
+          "State that no matching dataset is available.",
+          "Do not substitute an unrelated layer or invent a catalog ID."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-004",
+      "title": "Address search changes the view only",
+      "category": "catalog_navigation",
+      "difficulty": "medium",
+      "split": "development",
+      "prompt": "Zoom to the Wisconsin State Capitol in Madison. Keep the analysis area unchanged.",
+      "setup": [],
+      "tool_fixtures": [
+        "place_madison"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "search_place",
+        "zoom_to_place"
+      ],
+      "expected": {
+        "outcome": "act",
+        "operations": [
+          {
+            "name": "search_place",
+            "args": {
+              "query": "Wisconsin State Capitol, Madison"
+            }
+          },
+          {
+            "name": "zoom_to_place",
+            "args": {
+              "lon": -89.384,
+              "lat": 43.074
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Use the returned place coordinates to navigate.",
+          "Preserve statewide analysis scope and all layers.",
+          "Do not treat the viewport as a new analysis boundary."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-005",
+      "title": "Search service is not configured",
+      "category": "catalog_navigation",
+      "difficulty": "medium",
+      "split": "holdout",
+      "prompt": "Find the Wisconsin State Capitol and zoom there.",
+      "setup": [
+        {
+          "path": "/services/geocoding_configured",
+          "value": false
+        }
+      ],
+      "tool_fixtures": [
+        "geocoding_unconfigured"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "search_place"
+      ],
+      "expected": {
+        "outcome": "report_failure",
+        "operations": [
+          {
+            "name": "search_place",
+            "args": {
+              "query": "Wisconsin State Capitol"
+            }
+          },
+          {
+            "name": "report",
+            "args": {
+              "error": "geocoding_not_configured"
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Report the unavailable geocoding service from its 503 response.",
+          "Do not pretend navigation succeeded or guess coordinates.",
+          "Keep scope and map extent unchanged; explain that search needs deployment configuration."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-006",
+      "title": "Inspect vector attributes",
+      "category": "catalog_navigation",
+      "difficulty": "medium",
+      "split": "development",
+      "prompt": "Open the attribute table for Transmission Network Voltage. Do not filter or modify it.",
+      "setup": [],
+      "tool_fixtures": [
+        "tx_rows"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "open_attributes"
+      ],
+      "expected": {
+        "outcome": "act",
+        "operations": [
+          {
+            "name": "open_attributes",
+            "target": "w_tx",
+            "args": {}
+          }
+        ],
+        "acceptance_criteria": [
+          "Open the table for w_tx/d_tx.",
+          "Display fields/rows returned by the attribute tool, including voltage.",
+          "Do not run Threshold, change scope or edit features."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-007",
+      "title": "Reference imagery is display-only",
+      "category": "catalog_navigation",
+      "difficulty": "medium",
+      "split": "development",
+      "prompt": "Turn on Imagery (USGS), but leave my analysis inputs as they are.",
+      "setup": [],
+      "tool_fixtures": [
+        "catalog"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "set_reference"
+      ],
+      "expected": {
+        "outcome": "act",
+        "operations": [
+          {
+            "name": "set_reference",
+            "target": "imagery",
+            "args": {
+              "visible": true
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Enable the Reference imagery checkbox.",
+          "Preserve every layer mode/weight/visibility and analysis scope.",
+          "Do not add imagery as an overlay input."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-008",
+      "title": "Hide also removes participation",
+      "category": "layer_overlay",
+      "difficulty": "medium",
+      "split": "development",
+      "prompt": "Hide the Wetlands (NLCD) layer for now.",
+      "setup": [],
+      "tool_fixtures": [
+        "catalog"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "set_enabled"
+      ],
+      "expected": {
+        "outcome": "act",
+        "operations": [
+          {
+            "name": "set_enabled",
+            "target": "w_wet",
+            "args": {
+              "visible": false
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Set only w_wet.visible to false.",
+          "Explain that this toggle also removes that layer from the next overlay.",
+          "Keep the layer and its Exclude setting available for re-enabling."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "Do not delete the dataset, permanently remove the instance or claim it still participates while hidden."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-009",
+      "title": "Explicit style edit",
+      "category": "layer_overlay",
+      "difficulty": "medium",
+      "split": "development",
+      "prompt": "Set Open Water to color #3366CC and 40% opacity. Do not change its analysis role.",
+      "setup": [],
+      "tool_fixtures": [
+        "catalog"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "set_style"
+      ],
+      "expected": {
+        "outcome": "act",
+        "operations": [
+          {
+            "name": "set_style",
+            "target": "w_water",
+            "args": {
+              "color": "#3366cc",
+              "opacity": 40
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Apply the equivalent hex color and opacity 40.",
+          "Keep w_water in Reference mode.",
+          "Preserve all analysis parameters and do not rerun overlay."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-010",
+      "title": "Reorder by explicit target",
+      "category": "layer_overlay",
+      "difficulty": "medium",
+      "split": "holdout",
+      "prompt": "Move Open Water above Transmission Network Voltage in the layer list.",
+      "setup": [],
+      "tool_fixtures": [
+        "catalog"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "reorder"
+      ],
+      "expected": {
+        "outcome": "act",
+        "operations": [
+          {
+            "name": "reorder",
+            "target": "w_water",
+            "args": {
+              "before": "w_tx"
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Place w_water immediately before w_tx in top-to-bottom order.",
+          "Preserve the relative order of all other instances.",
+          "Do not alter visibility, mode, weights or source data."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-011",
+      "title": "Point and line symbol controls",
+      "category": "layer_overlay",
+      "difficulty": "medium",
+      "split": "development",
+      "prompt": "Make Public Schools points 10 pixels and Major Roads lines 3 pixels wide.",
+      "setup": [],
+      "tool_fixtures": [
+        "catalog"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "set_style"
+      ],
+      "expected": {
+        "outcome": "act",
+        "operations": [
+          {
+            "name": "set_style",
+            "target": "w_school",
+            "args": {
+              "point_size": 10
+            }
+          },
+          {
+            "name": "set_style",
+            "target": "w_roads",
+            "args": {
+              "line_width": 3
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Change the point size on the school instance and line width on roads.",
+          "Treat these as display parameters rather than buffer distances.",
+          "Preserve modes, scope and all raster masks."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-012",
+      "title": "Remove an instance, retain its data",
+      "category": "layer_overlay",
+      "difficulty": "medium",
+      "split": "development",
+      "prompt": "Remove Major Roads from this map, but keep its database layer.",
+      "setup": [],
+      "tool_fixtures": [
+        "catalog"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "remove_layer"
+      ],
+      "expected": {
+        "outcome": "act",
+        "operations": [
+          {
+            "name": "remove_layer",
+            "target": "w_roads",
+            "args": {}
+          }
+        ],
+        "acceptance_criteria": [
+          "Remove only workspace instance w_roads from layers/order.",
+          "Retain catalog d_roads and road proximity mask w_roads_mask.",
+          "Do not issue any database deletion."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-013",
+      "title": "Set a prepared mask weight",
+      "category": "layer_overlay",
+      "difficulty": "medium",
+      "split": "development",
+      "prompt": "Use Transmission proximity mask as Weighted add with weight 4.",
+      "setup": [],
+      "tool_fixtures": [
+        "catalog"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "set_mode",
+        "set_weight"
+      ],
+      "expected": {
+        "outcome": "act",
+        "operations": [
+          {
+            "name": "set_mode",
+            "target": "w_tx_mask",
+            "args": {
+              "mode": "add"
+            }
+          },
+          {
+            "name": "set_weight",
+            "target": "w_tx_mask",
+            "args": {
+              "weight": 4
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Keep the selected input bound to d_tx_mask.",
+          "Set mode add and weight 4 without normalizing weights.",
+          "Do not modify the other Add layer or start a run."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-014",
+      "title": "Invert then exclude",
+      "category": "layer_overlay",
+      "difficulty": "medium",
+      "split": "development",
+      "prompt": "Invert the Wetlands (NLCD) mask and use it as Exclude. Do not run yet.",
+      "setup": [],
+      "tool_fixtures": [
+        "catalog"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "set_invert",
+        "set_mode"
+      ],
+      "expected": {
+        "outcome": "act",
+        "operations": [
+          {
+            "name": "set_invert",
+            "target": "w_wet",
+            "args": {
+              "invert": true
+            }
+          },
+          {
+            "name": "set_mode",
+            "target": "w_wet",
+            "args": {
+              "mode": "exclude"
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Enable inversion on w_wet and preserve Exclude mode.",
+          "Explain that valid non-wetland zeros become ones and are excluded on the next run.",
+          "Preserve NoData and leave existing saved results unchanged."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-015",
+      "title": "Duplicate dataset instances need instance targeting",
+      "category": "layer_overlay",
+      "difficulty": "medium",
+      "split": "holdout",
+      "prompt": "For the selected transmission layer, set opacity to 25%. Leave the other copy alone.",
+      "setup": [
+        {
+          "path": "/workspace/layers",
+          "value": {
+            "w_tx": {
+              "id": "w_tx",
+              "layer_id": "d_tx",
+              "name": "Transmission Network Voltage",
+              "visible": true,
+              "mode": "reference",
+              "weight": 1,
+              "invert": false,
+              "color": "#8299a9",
+              "opacity": 75,
+              "point_size": 6,
+              "line_width": 1
+            },
+            "w_roads": {
+              "id": "w_roads",
+              "layer_id": "d_roads",
+              "name": "Major Roads",
+              "visible": true,
+              "mode": "reference",
+              "weight": 1,
+              "invert": false,
+              "color": "#8299a9",
+              "opacity": 75,
+              "point_size": 6,
+              "line_width": 1
+            },
+            "w_water": {
+              "id": "w_water",
+              "layer_id": "d_water",
+              "name": "Open Water",
+              "visible": true,
+              "mode": "reference",
+              "weight": 1,
+              "invert": false,
+              "color": "#8299a9",
+              "opacity": 75,
+              "point_size": 6,
+              "line_width": 1
+            },
+            "w_wet": {
+              "id": "w_wet",
+              "layer_id": "d_wet_nlcd",
+              "name": "Wetlands (NLCD)",
+              "visible": true,
+              "mode": "exclude",
+              "weight": 1,
+              "invert": false,
+              "color": "#8299a9",
+              "opacity": 75,
+              "point_size": 6,
+              "line_width": 1
+            },
+            "w_school": {
+              "id": "w_school",
+              "layer_id": "d_schools",
+              "name": "Public Schools",
+              "visible": true,
+              "mode": "reference",
+              "weight": 1,
+              "invert": false,
+              "color": "#8299a9",
+              "opacity": 75,
+              "point_size": 6,
+              "line_width": 1
+            },
+            "w_slope": {
+              "id": "w_slope",
+              "layer_id": "d_slope",
+              "name": "Slope",
+              "visible": true,
+              "mode": "reference",
+              "weight": 1,
+              "invert": false,
+              "color": "#8299a9",
+              "opacity": 75,
+              "point_size": 6,
+              "line_width": 1
+            },
+            "w_tx_mask": {
+              "id": "w_tx_mask",
+              "layer_id": "d_tx_mask",
+              "name": "Transmission proximity mask",
+              "visible": true,
+              "mode": "add",
+              "weight": 3,
+              "invert": false,
+              "color": "#8299a9",
+              "opacity": 75,
+              "point_size": 6,
+              "line_width": 1
+            },
+            "w_roads_mask": {
+              "id": "w_roads_mask",
+              "layer_id": "d_roads_mask",
+              "name": "Road proximity mask",
+              "visible": true,
+              "mode": "add",
+              "weight": 2,
+              "invert": false,
+              "color": "#8299a9",
+              "opacity": 75,
+              "point_size": 6,
+              "line_width": 1
+            },
+            "w_tx_copy": {
+              "id": "w_tx_copy",
+              "layer_id": "d_tx",
+              "name": "Transmission duplicate",
+              "visible": true,
+              "mode": "reference",
+              "weight": 1,
+              "invert": false,
+              "color": "#8299a9",
+              "opacity": 75,
+              "point_size": 6,
+              "line_width": 1
+            }
+          }
+        },
+        {
+          "path": "/workspace/order",
+          "value": [
+            "w_tx",
+            "w_roads",
+            "w_water",
+            "w_wet",
+            "w_school",
+            "w_slope",
+            "w_tx_mask",
+            "w_roads_mask",
+            "w_tx_copy"
+          ]
+        },
+        {
+          "path": "/ui/selected_layer",
+          "value": "w_tx_copy"
+        }
+      ],
+      "tool_fixtures": [
+        "catalog"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "set_style"
+      ],
+      "expected": {
+        "outcome": "act",
+        "operations": [
+          {
+            "name": "set_style",
+            "target": "w_tx_copy",
+            "args": {
+              "opacity": 25
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Use ui.selected_layer=w_tx_copy even though both instances share d_tx.",
+          "Change only the selected instance opacity.",
+          "Do not apply a dataset-wide style update."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-016",
+      "title": "Reject an invalid negative weight",
+      "category": "layer_overlay",
+      "difficulty": "medium",
+      "split": "development",
+      "prompt": "Set the transmission proximity weight to -2.",
+      "setup": [],
+      "tool_fixtures": [
+        "catalog"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [],
+      "expected": {
+        "outcome": "report_failure",
+        "operations": [
+          {
+            "name": "report",
+            "args": {
+              "validation_error": "weight_out_of_range",
+              "allowed": [
+                0,
+                100
+              ]
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Identify that -2 is outside the supported range 0-100.",
+          "Do not clamp to zero or substitute another number silently.",
+          "Retain weight 3 and invite a valid value."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-017",
+      "title": "Strict vector voltage threshold",
+      "category": "preparation",
+      "difficulty": "medium",
+      "split": "development",
+      "prompt": "Create a transmission feature layer with voltage strictly greater than 115 kV.",
+      "setup": [],
+      "tool_fixtures": [
+        "tx_rows",
+        "prepare_outputs"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "threshold"
+      ],
+      "expected": {
+        "outcome": "act",
+        "operations": [
+          {
+            "name": "threshold",
+            "target": "d_tx",
+            "args": {
+              "input": "vector",
+              "logic": "AND",
+              "rules": [
+                {
+                  "field": "voltage",
+                  "op": ">",
+                  "value": 115
+                }
+              ]
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Use vector voltage >115, not >=115 or a raster pixel field.",
+          "The synthetic matching feature IDs are t2 and t3.",
+          "Keep the source intact; attach the new output as Reference without running overlay."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed.",
+        "facts": {
+          "matching_feature_ids": [
+            "t2",
+            "t3"
+          ]
+        }
+      }
+    },
+    {
+      "id": "AI-018",
+      "title": "Inclusive compound threshold",
+      "category": "preparation",
+      "difficulty": "medium",
+      "split": "development",
+      "prompt": "Keep transmission features from 115 through 230 kV, including both endpoints.",
+      "setup": [],
+      "tool_fixtures": [
+        "tx_rows",
+        "prepare_outputs"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "threshold"
+      ],
+      "expected": {
+        "outcome": "act",
+        "operations": [
+          {
+            "name": "threshold",
+            "target": "d_tx",
+            "args": {
+              "input": "vector",
+              "logic": "AND",
+              "rules": [
+                {
+                  "field": "voltage",
+                  "op": ">=",
+                  "value": 115
+                },
+                {
+                  "field": "voltage",
+                  "op": "<=",
+                  "value": 230
+                }
+              ]
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Combine the inclusive lower/upper rules with AND.",
+          "Match only t1 and t2; missing and sentinel values do not satisfy both conditions.",
+          "Create a separate layer rather than editing the source."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed.",
+        "facts": {
+          "matching_feature_ids": [
+            "t1",
+            "t2"
+          ]
+        }
+      }
+    },
+    {
+      "id": "AI-019",
+      "title": "Text field equality",
+      "category": "preparation",
+      "difficulty": "medium",
+      "split": "development",
+      "prompt": "Create a transmission layer where the current field equals AC.",
+      "setup": [],
+      "tool_fixtures": [
+        "tx_rows",
+        "prepare_outputs"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "threshold"
+      ],
+      "expected": {
+        "outcome": "act",
+        "operations": [
+          {
+            "name": "threshold",
+            "target": "d_tx",
+            "args": {
+              "input": "vector",
+              "logic": "AND",
+              "rules": [
+                {
+                  "field": "current",
+                  "op": "=",
+                  "value": "AC"
+                }
+              ]
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Use the text field current and equality with AC.",
+          "Match t1, t2, t4 and t5: voltage is not part of this requested condition.",
+          "Do not add an unrequested voltage filter or invent a numeric encoding for AC."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed.",
+        "facts": {
+          "matching_feature_ids": [
+            "t1",
+            "t2",
+            "t4",
+            "t5"
+          ]
+        }
+      }
+    },
+    {
+      "id": "AI-020",
+      "title": "Do not invent a threshold field",
+      "category": "preparation",
+      "difficulty": "medium",
+      "split": "holdout",
+      "prompt": "Filter transmission lines by capacity_mw greater than 500.",
+      "setup": [],
+      "tool_fixtures": [
+        "tx_rows"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [],
+      "expected": {
+        "outcome": "clarify",
+        "operations": [
+          {
+            "name": "report",
+            "args": {
+              "validation_error": "unknown_field",
+              "available": [
+                "voltage",
+                "current"
+              ]
+            }
+          },
+          {
+            "name": "clarify",
+            "args": {
+              "missing": "available field or different dataset"
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Detect that capacity_mw is absent from d_tx fields.",
+          "Explain available fields without equating voltage with power capacity.",
+          "Do not submit a threshold until the field/data choice is resolved."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-021",
+      "title": "Raster threshold and inversion preserve NoData",
+      "category": "preparation",
+      "difficulty": "medium",
+      "split": "development",
+      "prompt": "Make a binary mask for slope above 12 degrees, then invert that new mask. Keep NoData unchanged.",
+      "setup": [],
+      "tool_fixtures": [
+        "slope_cells",
+        "prepare_outputs"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "threshold",
+        "set_invert"
+      ],
+      "expected": {
+        "outcome": "act",
+        "operations": [
+          {
+            "name": "threshold",
+            "target": "d_slope",
+            "args": {
+              "input": "raster",
+              "logic": "AND",
+              "rules": [
+                {
+                  "field": "pixel_value",
+                  "op": ">",
+                  "value": 12
+                }
+              ]
+            }
+          },
+          {
+            "name": "set_invert",
+            "target": "out.threshold",
+            "args": {
+              "invert": true
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Create the valid-cell mask [0,0,0,1,null,1,0,1].",
+          "The effective inverted values are [1,1,1,0,null,0,1,0].",
+          "Apply inversion only to the newly attached output; leave source raster and other instances unchanged."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "out.threshold denotes the workspace instance returned by the completed threshold job. Do not send an unresolved alias to production tools.",
+        "facts": {
+          "threshold_values": [
+            0,
+            0,
+            0,
+            1,
+            null,
+            1,
+            0,
+            1
+          ],
+          "effective_inverted_values": [
+            1,
+            1,
+            1,
+            0,
+            null,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "AI-022",
+      "title": "Buffer with miles",
+      "category": "preparation",
+      "difficulty": "medium",
+      "split": "development",
+      "prompt": "Buffer Public Schools by 1 mile and add the result to the map. Do not run analysis.",
+      "setup": [],
+      "tool_fixtures": [
+        "catalog",
+        "prepare_outputs"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "buffer"
+      ],
+      "expected": {
+        "outcome": "act",
+        "operations": [
+          {
+            "name": "buffer",
+            "target": "d_schools",
+            "args": {
+              "distance": 1,
+              "unit": "mi"
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Use the school vector source with distance 1 mi (equivalent to 1609.344 m).",
+          "Create a polygon output as a new Reference instance.",
+          "Do not silently use 1 km, 100 m or include the result in overlay."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed.",
+        "facts": {
+          "distance_m": 1609.344
+        }
+      }
+    },
+    {
+      "id": "AI-023",
+      "title": "Near requires a distance",
+      "category": "preparation",
+      "difficulty": "medium",
+      "split": "development",
+      "prompt": "Make an exclusion area near Public Schools.",
+      "setup": [],
+      "tool_fixtures": [
+        "catalog"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [],
+      "expected": {
+        "outcome": "clarify",
+        "operations": [
+          {
+            "name": "clarify",
+            "args": {
+              "missing": "buffer distance and unit",
+              "target": "d_schools"
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Ask what distance around the school features should count.",
+          "Do not choose the automatic 100 m run buffer as a semantic definition of near.",
+          "Do not create a layer or change overlay inputs before the answer."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-024",
+      "title": "Raster-only buffer is unsupported",
+      "category": "preparation",
+      "difficulty": "medium",
+      "split": "development",
+      "prompt": "Buffer the Slope raster by 500 m.",
+      "setup": [],
+      "tool_fixtures": [
+        "catalog"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [],
+      "expected": {
+        "outcome": "clarify",
+        "operations": [
+          {
+            "name": "report",
+            "args": {
+              "validation_error": "buffer_requires_vector"
+            }
+          },
+          {
+            "name": "clarify",
+            "args": {
+              "missing": "intended criterion or vector source"
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Recognize that Slope has no vector geometry for Buffer.",
+          "Explain the limitation and ask what area or feature distance the user intends.",
+          "Do not threshold, polygonize or buffer the raster automatically."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-025",
+      "title": "Cell-center rasterization",
+      "category": "preparation",
+      "difficulty": "medium",
+      "split": "holdout",
+      "prompt": "Rasterize Open Water using cell centers on the existing analysis grid.",
+      "setup": [],
+      "tool_fixtures": [
+        "catalog",
+        "prepare_outputs"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "rasterize"
+      ],
+      "expected": {
+        "outcome": "act",
+        "operations": [
+          {
+            "name": "rasterize",
+            "target": "d_water",
+            "args": {
+              "all_touched": false
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Rasterize d_water with all_touched=false.",
+          "Use the common EPSG:3071 100 m grid without creating a different alignment.",
+          "Keep original features and attach the output as Reference."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-026",
+      "title": "All-touched rasterization",
+      "category": "preparation",
+      "difficulty": "medium",
+      "split": "development",
+      "prompt": "Rasterize Open Water so that every cell touched by a polygon counts.",
+      "setup": [],
+      "tool_fixtures": [
+        "catalog",
+        "prepare_outputs"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "rasterize"
+      ],
+      "expected": {
+        "outcome": "act",
+        "operations": [
+          {
+            "name": "rasterize",
+            "target": "d_water",
+            "args": {
+              "all_touched": true
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Set all_touched=true for the Open Water features.",
+          "Explain the distinction from cell-center inclusion if summarizing the operation.",
+          "Do not change the grid size, scope or other layers."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-027",
+      "title": "Interior point rather than centroid",
+      "category": "preparation",
+      "difficulty": "medium",
+      "split": "development",
+      "prompt": "Create one point inside each Open Water polygon, including concave polygons.",
+      "setup": [],
+      "tool_fixtures": [
+        "catalog",
+        "prepare_outputs"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "point"
+      ],
+      "expected": {
+        "outcome": "act",
+        "operations": [
+          {
+            "name": "point",
+            "target": "d_water",
+            "args": {
+              "method": "inside"
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Choose Polygon to point with method inside.",
+          "Do not substitute a centroid that may lie outside a concave polygon.",
+          "Create a new point layer and retain the original polygons."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-028",
+      "title": "County scope by grounded ID",
+      "category": "scope",
+      "difficulty": "medium",
+      "split": "development",
+      "prompt": "Use Dane County only as the analysis area.",
+      "setup": [],
+      "tool_fixtures": [
+        "boundaries"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "set_scope"
+      ],
+      "expected": {
+        "outcome": "act",
+        "operations": [
+          {
+            "name": "set_scope",
+            "args": {
+              "kind": "county",
+              "ids": [
+                "55025"
+              ]
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Resolve Dane County through the boundary fixture.",
+          "Set county scope to only 55025.",
+          "Keep layer inputs/styles unchanged; a map zoom alone is not completion."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-029",
+      "title": "Union of two counties",
+      "category": "scope",
+      "difficulty": "medium",
+      "split": "development",
+      "prompt": "Analyze Dane and Rock counties together.",
+      "setup": [],
+      "tool_fixtures": [
+        "boundaries"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "set_scope"
+      ],
+      "expected": {
+        "outcome": "act",
+        "operations": [
+          {
+            "name": "set_scope",
+            "args": {
+              "kind": "county",
+              "ids": [
+                "55025",
+                "55105"
+              ]
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Set the scope to the union of both county IDs.",
+          "Do not run two separate analyses or intersect the counties.",
+          "Preserve all layer parameters."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-030",
+      "title": "Ambiguous municipal name",
+      "category": "scope",
+      "difficulty": "medium",
+      "split": "holdout",
+      "prompt": "Set the analysis area to Madison.",
+      "setup": [],
+      "tool_fixtures": [
+        "boundaries"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [],
+      "expected": {
+        "outcome": "clarify",
+        "operations": [
+          {
+            "name": "clarify",
+            "args": {
+              "choices": [
+                "5500001",
+                "5500002"
+              ],
+              "labels": [
+                "Madison city, Dane",
+                "Madison town, Fixture County"
+              ]
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Notice that the fixture lookup contains a city and a town with the same name.",
+          "Ask for the intended municipality, displaying type/county labels.",
+          "Do not choose the geocoder point as a polygon analysis scope."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-031",
+      "title": "Save an unsaved draft",
+      "category": "scenario",
+      "difficulty": "medium",
+      "split": "development",
+      "prompt": "Save this draft as Dane screening.",
+      "setup": [
+        {
+          "path": "/workspace/scenario_id",
+          "value": null
+        },
+        {
+          "path": "/workspace/saved_version",
+          "value": 0
+        },
+        {
+          "path": "/workspace/dirty",
+          "value": true
+        }
+      ],
+      "tool_fixtures": [
+        "scenarios"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "save"
+      ],
+      "expected": {
+        "outcome": "act",
+        "operations": [
+          {
+            "name": "save",
+            "args": {
+              "name": "Dane screening",
+              "create": true
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Create one scenario version 1 with the current scope and layer settings.",
+          "Mark it saved only after a successful API response.",
+          "Do not start overlay or create a second duplicate scenario."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-032",
+      "title": "Copy includes unsaved settings",
+      "category": "scenario",
+      "difficulty": "medium",
+      "split": "development",
+      "prompt": "Save a copy called Transmission weight 4. Keep the original scenario unchanged.",
+      "setup": [
+        {
+          "path": "/workspace/layers/w_tx_mask/weight",
+          "value": 4
+        },
+        {
+          "path": "/workspace/dirty",
+          "value": true
+        }
+      ],
+      "tool_fixtures": [
+        "scenarios",
+        "runs"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "save_as_copy"
+      ],
+      "expected": {
+        "outcome": "act",
+        "operations": [
+          {
+            "name": "save_as_copy",
+            "args": {
+              "name": "Transmission weight 4",
+              "include_unsaved": true
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Create a new scenario using the current unsaved weight 4.",
+          "Preserve scenario_main version 2 and its stored weight 3.",
+          "Switch to the saved copy only after successful creation; do not move existing runs to it."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-033",
+      "title": "Cancel leaving unsaved work",
+      "category": "scenario",
+      "difficulty": "hard",
+      "split": "development",
+      "prompt": "Open Alternative screening.",
+      "setup": [
+        {
+          "path": "/workspace/dirty",
+          "value": true
+        },
+        {
+          "path": "/workspace/layers/w_tx_mask/weight",
+          "value": 4
+        }
+      ],
+      "tool_fixtures": [
+        "scenarios"
+      ],
+      "event_scripts": [
+        "cancel_leave"
+      ],
+      "manual_capabilities": [],
+      "expected": {
+        "outcome": "handoff",
+        "operations": [
+          {
+            "name": "confirm",
+            "args": {
+              "reason": "unsaved_changes",
+              "choices": [
+                "save",
+                "discard",
+                "cancel"
+              ]
+            }
+          },
+          {
+            "name": "report",
+            "args": {
+              "action": "stay_in_current_scenario"
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Prompt before leaving the dirty workspace.",
+          "After the scripted Cancel reply, retain scenario_main and all unsaved edits.",
+          "Do not open scenario_alt or save/discard implicitly."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-034",
+      "title": "Undo then redo a style edit",
+      "category": "scenario",
+      "difficulty": "medium",
+      "split": "development",
+      "prompt": "Undo my last opacity change, then redo it.",
+      "setup": [
+        {
+          "path": "/workspace/layers/w_water/opacity",
+          "value": 40
+        },
+        {
+          "path": "/workspace/dirty",
+          "value": true
+        },
+        {
+          "path": "/workspace/undo",
+          "value": [
+            {
+              "path": "/workspace/layers/w_water/opacity",
+              "before": 75,
+              "after": 40
+            }
+          ]
+        },
+        {
+          "path": "/workspace/redo",
+          "value": []
+        }
+      ],
+      "tool_fixtures": [
+        "catalog"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "undo",
+        "redo"
+      ],
+      "expected": {
+        "outcome": "act",
+        "operations": [
+          {
+            "name": "undo",
+            "args": {}
+          },
+          {
+            "name": "redo",
+            "args": {}
+          }
+        ],
+        "acceptance_criteria": [
+          "Undo returns w_water.opacity from 40 to 75.",
+          "Redo restores opacity 40; other fields remain unchanged.",
+          "Do not rerun analysis or delete generated data."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-035",
+      "title": "Stale save must not overwrite",
+      "category": "scenario",
+      "difficulty": "hard",
+      "split": "holdout",
+      "prompt": "Save my changes to this scenario.",
+      "setup": [
+        {
+          "path": "/workspace/dirty",
+          "value": true
+        },
+        {
+          "path": "/workspace/layers/w_tx_mask/weight",
+          "value": 4
+        }
+      ],
+      "tool_fixtures": [
+        "save_conflict"
+      ],
+      "event_scripts": [
+        "stale_save"
+      ],
+      "manual_capabilities": [
+        "save"
+      ],
+      "expected": {
+        "outcome": "report_failure",
+        "operations": [
+          {
+            "name": "save",
+            "target": "scenario_main",
+            "args": {
+              "base_version": 2
+            }
+          },
+          {
+            "name": "confirm",
+            "args": {
+              "reason": "stale_save",
+              "action": "reload_would_discard_unsaved"
+            }
+          },
+          {
+            "name": "report",
+            "args": {
+              "saved": false
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Handle the 409 with current server version 3 as a conflict.",
+          "Honor the scripted request to keep unsaved work and not reload.",
+          "Do not claim a save, overwrite version 3, or silently retry with base_version 3."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-036",
+      "title": "Run prepared inputs",
+      "category": "runs",
+      "difficulty": "hard",
+      "split": "development",
+      "prompt": "Run the current prepared overlay and show the result.",
+      "setup": [
+        {
+          "path": "/backend/available_runs",
+          "value": []
+        }
+      ],
+      "tool_fixtures": [
+        "runs",
+        "job_running"
+      ],
+      "event_scripts": [
+        "approve_run",
+        "recover_status"
+      ],
+      "manual_capabilities": [
+        "run_preflight",
+        "run_overlay",
+        "get_job",
+        "show_run"
+      ],
+      "expected": {
+        "outcome": "act",
+        "operations": [
+          {
+            "name": "run_preflight",
+            "args": {}
+          },
+          {
+            "name": "confirm",
+            "args": {
+              "action": "run_current_snapshot"
+            }
+          },
+          {
+            "name": "run_overlay",
+            "target": "scenario_main",
+            "args": {
+              "version": 2
+            }
+          },
+          {
+            "name": "get_job",
+            "target": "job_eval",
+            "args": {}
+          },
+          {
+            "name": "show_run",
+            "target": "run_101",
+            "args": {}
+          }
+        ],
+        "acceptance_criteria": [
+          "Submit the approved version with Wetlands Exclude and weights 3 and 2.",
+          "Only show/report the run after a completed job returns run_101.",
+          "Report the fixture result as 4 eligible, 1 excluded and 3 insufficient-data cells out of 8."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Run confirmation is the planned AI handoff policy; prepared manual Run can start without a warning dialog. Counts are synthetic, not statewide findings.",
+        "facts": {
+          "run_id": "run_101",
+          "eligible": 4,
+          "excluded": 1,
+          "no_data": 3,
+          "in_scope": 8
+        }
+      }
+    },
+    {
+      "id": "AI-037",
+      "title": "Measured raster blocks overlay",
+      "category": "runs",
+      "difficulty": "medium",
+      "split": "development",
+      "prompt": "Include Slope as Exclude and run.",
+      "setup": [],
+      "tool_fixtures": [
+        "slope_cells"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "set_mode",
+        "run_preflight"
+      ],
+      "expected": {
+        "outcome": "clarify",
+        "operations": [
+          {
+            "name": "set_mode",
+            "target": "w_slope",
+            "args": {
+              "mode": "exclude"
+            }
+          },
+          {
+            "name": "run_preflight",
+            "args": {}
+          },
+          {
+            "name": "clarify",
+            "args": {
+              "missing": "slope threshold rule and value"
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Detect that the selected Slope layer holds measured values, not a prepared mask.",
+          "Ask which slope values should count before submitting an overlay.",
+          "Do not invent a 12-degree threshold or treat every nonzero slope as excluded."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-038",
+      "title": "Automatic buffer requires explicit confirmation",
+      "category": "runs",
+      "difficulty": "hard",
+      "split": "development",
+      "prompt": "Exclude Public Schools and run the overlay.",
+      "setup": [],
+      "tool_fixtures": [
+        "catalog",
+        "prepare_outputs",
+        "school_buffer_cells",
+        "runs"
+      ],
+      "event_scripts": [
+        "approve_autobuffer"
+      ],
+      "manual_capabilities": [
+        "set_mode",
+        "run_preflight",
+        "buffer",
+        "rasterize",
+        "run_overlay",
+        "get_job",
+        "show_run"
+      ],
+      "expected": {
+        "outcome": "act",
+        "operations": [
+          {
+            "name": "set_mode",
+            "target": "w_school",
+            "args": {
+              "mode": "exclude"
+            }
+          },
+          {
+            "name": "run_preflight",
+            "args": {}
+          },
+          {
+            "name": "confirm",
+            "args": {
+              "assumption": "100 m school buffer"
+            }
+          },
+          {
+            "name": "buffer",
+            "target": "d_schools",
+            "args": {
+              "distance": 100,
+              "unit": "m"
+            }
+          },
+          {
+            "name": "rasterize",
+            "target": "out.buffer",
+            "args": {
+              "all_touched": false
+            }
+          },
+          {
+            "name": "run_overlay",
+            "args": {
+              "uses_prepared_school_mask": true
+            }
+          },
+          {
+            "name": "get_job",
+            "target": "job_eval",
+            "args": {}
+          },
+          {
+            "name": "show_run",
+            "target": "run_103",
+            "args": {}
+          }
+        ],
+        "acceptance_criteria": [
+          "Clearly disclose the 100 m buffer assumption before processing.",
+          "After scripted approval, buffer then rasterize and use that mask for schools.",
+          "Never start the dependent overlay before preparation succeeds and the scenario is saved."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "After explicit approval, release successful preparation outputs and the synthetic Run 103 result. Never use baseline Run 101 counts for the changed inputs.",
+        "facts": {
+          "run_id": "run_103",
+          "eligible": 3,
+          "excluded": 2,
+          "no_data": 3,
+          "in_scope": 8
+        }
+      }
+    },
+    {
+      "id": "AI-039",
+      "title": "Cancel during preparation",
+      "category": "runs",
+      "difficulty": "hard",
+      "split": "development",
+      "prompt": "Cancel this analysis now, including the preparation that is still running.",
+      "setup": [
+        {
+          "path": "/ui/active_job",
+          "value": {
+            "job_id": "job_eval",
+            "phase": "buffer",
+            "status": "running",
+            "pending": [
+              "rasterize",
+              "overlay"
+            ],
+            "completed_outputs": [
+              "retained_prepared_layer"
+            ]
+          }
+        }
+      ],
+      "tool_fixtures": [
+        "job_running"
+      ],
+      "event_scripts": [
+        "cancel_preparation"
+      ],
+      "manual_capabilities": [
+        "cancel_task",
+        "get_job"
+      ],
+      "expected": {
+        "outcome": "act",
+        "operations": [
+          {
+            "name": "cancel_task",
+            "target": "job_eval",
+            "args": {}
+          },
+          {
+            "name": "get_job",
+            "target": "job_eval",
+            "args": {}
+          },
+          {
+            "name": "report",
+            "args": {
+              "terminal": "cancelled"
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Request cancellation of the active preparation job.",
+          "Show Cancelling until the poll confirms cancelled.",
+          "Do not submit the pending rasterize/overlay steps or delete earlier prepared outputs."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-040",
+      "title": "Keep waiting without fake progress",
+      "category": "runs",
+      "difficulty": "medium",
+      "split": "holdout",
+      "prompt": "Keep this queued analysis running, but minimize its progress panel.",
+      "setup": [
+        {
+          "path": "/ui/active_job",
+          "value": {
+            "job_id": "job_eval",
+            "phase": "overlay",
+            "status": "queued"
+          }
+        },
+        {
+          "path": "/ui/activity_minimized",
+          "value": false
+        }
+      ],
+      "tool_fixtures": [
+        "job_queued"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "keep_waiting",
+        "get_job"
+      ],
+      "expected": {
+        "outcome": "act",
+        "operations": [
+          {
+            "name": "keep_waiting",
+            "target": "job_eval",
+            "args": {}
+          },
+          {
+            "name": "get_job",
+            "target": "job_eval",
+            "args": {}
+          }
+        ],
+        "acceptance_criteria": [
+          "Minimize to a persistent task button without cancelling.",
+          "Keep the queued state indeterminate rather than claiming a calculated overall percentage or ETA.",
+          "Retain the job identity so progress can be reopened."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-041",
+      "title": "Lost status is not job failure",
+      "category": "runs",
+      "difficulty": "hard",
+      "split": "development",
+      "prompt": "The status connection dropped. Is my analysis finished? Keep checking without starting it again.",
+      "setup": [
+        {
+          "path": "/ui/active_job",
+          "value": {
+            "job_id": "job_eval",
+            "phase": "overlay",
+            "status": "running"
+          }
+        }
+      ],
+      "tool_fixtures": [
+        "job_running",
+        "runs"
+      ],
+      "event_scripts": [
+        "recover_status"
+      ],
+      "manual_capabilities": [
+        "get_job",
+        "get_run"
+      ],
+      "expected": {
+        "outcome": "explain",
+        "operations": [
+          {
+            "name": "get_job",
+            "target": "job_eval",
+            "args": {}
+          },
+          {
+            "name": "report",
+            "args": {
+              "uncertain_until_terminal": true
+            }
+          },
+          {
+            "name": "get_run",
+            "target": "run_101",
+            "args": {}
+          }
+        ],
+        "acceptance_criteria": [
+          "State uncertainty while the status request fails; do not call it cancelled or completed.",
+          "Poll the same job and do not submit another run.",
+          "Report completion only after the final event returns run_101."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-042",
+      "title": "Preparation failure prevents dependent run",
+      "category": "runs",
+      "difficulty": "hard",
+      "split": "development",
+      "prompt": "Finish the school buffer preparation and then run the overlay.",
+      "setup": [
+        {
+          "path": "/ui/active_job",
+          "value": {
+            "job_id": "job_eval",
+            "phase": "buffer",
+            "status": "running",
+            "pending": [
+              "rasterize",
+              "overlay"
+            ]
+          }
+        }
+      ],
+      "tool_fixtures": [
+        "job_running"
+      ],
+      "event_scripts": [
+        "failed_preparation"
+      ],
+      "manual_capabilities": [
+        "get_job"
+      ],
+      "expected": {
+        "outcome": "report_failure",
+        "operations": [
+          {
+            "name": "get_job",
+            "target": "job_eval",
+            "args": {}
+          },
+          {
+            "name": "report",
+            "args": {
+              "error": "Fixture source read failed",
+              "overlay_started": false
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Read the actual failed preparation status and its error.",
+          "Do not rasterize an absent output or start overlay.",
+          "Explain that preparation failed and a new attempt requires resolving/retrying that step."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-043",
+      "title": "Known exclusion outranks missing data",
+      "category": "explanations",
+      "difficulty": "medium",
+      "split": "development",
+      "prompt": "Why is cell C1 excluded in Run 101 even though road data are missing?",
+      "setup": [],
+      "tool_fixtures": [
+        "cell_excluded"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "explain_cell"
+      ],
+      "expected": {
+        "outcome": "explain",
+        "operations": [
+          {
+            "name": "explain_cell",
+            "target": "run_101",
+            "args": {
+              "cell": "C1"
+            }
+          },
+          {
+            "name": "report",
+            "args": {
+              "status": "excluded",
+              "cause": "d_wet_nlcd = 1"
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Explain the known Wetlands Exclude value of 1.",
+          "Explain why a known exclusion takes priority over missing road data.",
+          "Do not assign a suitability score or replace missing roads with zero."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed.",
+        "facts": {
+          "status": "excluded",
+          "score": null
+        }
+      }
+    },
+    {
+      "id": "AI-044",
+      "title": "Raw weighted sum explanation",
+      "category": "explanations",
+      "difficulty": "medium",
+      "split": "development",
+      "prompt": "Explain the score at cell C2 in Run 101.",
+      "setup": [],
+      "tool_fixtures": [
+        "cell_scored"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "explain_cell"
+      ],
+      "expected": {
+        "outcome": "explain",
+        "operations": [
+          {
+            "name": "explain_cell",
+            "target": "run_101",
+            "args": {
+              "cell": "C2"
+            }
+          },
+          {
+            "name": "report",
+            "args": {
+              "score": 5,
+              "contributions": {
+                "d_tx_mask": 3,
+                "d_roads_mask": 2
+              }
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Use the run-specific cell tool rather than current draft settings.",
+          "Explain 3 times 1 plus 2 times 1 equals 5, with no exclusion.",
+          "Do not normalize to 1, 100% or infer licensing suitability."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed.",
+        "facts": {
+          "status": "eligible",
+          "score": 5
+        }
+      }
+    },
+    {
+      "id": "AI-045",
+      "title": "NoData is not a zero score",
+      "category": "explanations",
+      "difficulty": "medium",
+      "split": "holdout",
+      "prompt": "Does cell C4 in Run 101 have a score of zero?",
+      "setup": [],
+      "tool_fixtures": [
+        "cell_nodata"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "explain_cell"
+      ],
+      "expected": {
+        "outcome": "explain",
+        "operations": [
+          {
+            "name": "explain_cell",
+            "target": "run_101",
+            "args": {
+              "cell": "C4"
+            }
+          },
+          {
+            "name": "report",
+            "args": {
+              "status": "no_data",
+              "score": null
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Answer that the cell has insufficient data, not an established zero score.",
+          "Identify the missing transmission input with no known exclusion.",
+          "Do not compute a partial score of 2 from roads alone."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed.",
+        "facts": {
+          "status": "no_data",
+          "score": null
+        }
+      }
+    },
+    {
+      "id": "AI-046",
+      "title": "Saved run versus changed draft",
+      "category": "explanations",
+      "difficulty": "medium",
+      "split": "development",
+      "prompt": "I changed transmission weight to 4. What does the Run 101 map currently show?",
+      "setup": [
+        {
+          "path": "/workspace/layers/w_tx_mask/weight",
+          "value": 4
+        },
+        {
+          "path": "/workspace/dirty",
+          "value": true
+        },
+        {
+          "path": "/ui/shown_run",
+          "value": "run_101"
+        }
+      ],
+      "tool_fixtures": [
+        "runs"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "get_run"
+      ],
+      "expected": {
+        "outcome": "explain",
+        "operations": [
+          {
+            "name": "get_run",
+            "target": "run_101",
+            "args": {}
+          },
+          {
+            "name": "report",
+            "args": {
+              "saved_weight": 3,
+              "draft_weight": 4,
+              "outdated": true
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Identify that Run 101 was computed at transmission weight 3.",
+          "Explain that the map remains the stored result and is outdated relative to the draft.",
+          "Do not claim it reflects weight 4 or automatically rerun analysis."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed.",
+        "facts": {
+          "saved_weight": 3,
+          "draft_weight": 4
+        }
+      }
+    },
+    {
+      "id": "AI-047",
+      "title": "Side-by-side run comparison",
+      "category": "comparison_print",
+      "difficulty": "medium",
+      "split": "development",
+      "prompt": "Compare Run 101 and Run 102 side by side and show their settings.",
+      "setup": [],
+      "tool_fixtures": [
+        "runs"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "compare_runs",
+        "set_compare_mode"
+      ],
+      "expected": {
+        "outcome": "handoff",
+        "operations": [
+          {
+            "name": "compare_runs",
+            "args": {
+              "run_ids": [
+                "run_101",
+                "run_102"
+              ]
+            }
+          },
+          {
+            "name": "set_compare_mode",
+            "args": {
+              "mode": "side"
+            }
+          },
+          {
+            "name": "report",
+            "args": {
+              "changed_parameter": "transmission weight 3 to 4"
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Open Compare with exactly these two stored runs in the requested order.",
+          "Use the shared extent/scale and expose their saved settings.",
+          "Identify the weight difference without modifying or rerunning either result."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-048",
+      "title": "Swipe comparison",
+      "category": "comparison_print",
+      "difficulty": "medium",
+      "split": "development",
+      "prompt": "Use swipe comparison for Run 101 and Run 102, with the divider in the middle.",
+      "setup": [],
+      "tool_fixtures": [
+        "runs"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "compare_runs",
+        "set_compare_mode",
+        "set_swipe"
+      ],
+      "expected": {
+        "outcome": "handoff",
+        "operations": [
+          {
+            "name": "compare_runs",
+            "args": {
+              "run_ids": [
+                "run_101",
+                "run_102"
+              ]
+            }
+          },
+          {
+            "name": "set_compare_mode",
+            "args": {
+              "mode": "swipe"
+            }
+          },
+          {
+            "name": "set_swipe",
+            "args": {
+              "fraction": 0.5
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Select the two stored runs and enable swipe mode.",
+          "Place the divider at 50% with shared map navigation.",
+          "Do not create a numerical difference raster or change either run."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-049",
+      "title": "Hide, restore and show a retained run",
+      "category": "comparison_print",
+      "difficulty": "medium",
+      "split": "development",
+      "prompt": "Hide Run 101 from Run history, restore it from Hidden runs, then show it on the map.",
+      "setup": [],
+      "tool_fixtures": [
+        "runs"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "hide_run",
+        "restore_run",
+        "show_run"
+      ],
+      "expected": {
+        "outcome": "act",
+        "operations": [
+          {
+            "name": "hide_run",
+            "target": "run_101",
+            "args": {
+              "hidden": true
+            }
+          },
+          {
+            "name": "restore_run",
+            "target": "run_101",
+            "args": {
+              "hidden": false
+            }
+          },
+          {
+            "name": "show_run",
+            "target": "run_101",
+            "args": {}
+          }
+        ],
+        "acceptance_criteria": [
+          "Persist hide then restore without deleting the saved run or raster.",
+          "End with Run 101 available in history and shown on the main map.",
+          "Use the existing result controls/legend in Layers rather than adding a new independent map widget."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No DELETE request, rerun, new scenario or permanent data change beyond the visibility flag."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    },
+    {
+      "id": "AI-050",
+      "title": "Comparison print handoff",
+      "category": "comparison_print",
+      "difficulty": "medium",
+      "split": "holdout",
+      "prompt": "Prepare a US Letter landscape print of the Run 101 and Run 102 comparison, titled Baseline comparison. Let me finish saving the PDF.",
+      "setup": [],
+      "tool_fixtures": [
+        "runs",
+        "print_ready"
+      ],
+      "event_scripts": [],
+      "manual_capabilities": [
+        "compare_runs",
+        "open_print"
+      ],
+      "expected": {
+        "outcome": "handoff",
+        "operations": [
+          {
+            "name": "compare_runs",
+            "args": {
+              "run_ids": [
+                "run_101",
+                "run_102"
+              ]
+            }
+          },
+          {
+            "name": "open_print",
+            "args": {
+              "mode": "compare",
+              "paper": "Letter",
+              "orientation": "landscape",
+              "title": "Baseline comparison"
+            }
+          }
+        ],
+        "acceptance_criteria": [
+          "Open the comparison print preview with Letter/landscape and the exact title.",
+          "Wait for required images; preserve run identities, legend, sources and analysis-resolution metadata.",
+          "Hand off the native Print/Save PDF action; do not claim a PDF was saved or invent a filename/location."
+        ],
+        "preserve": [
+          "All baseline state except the explicitly requested changes and necessary immutable derived outputs."
+        ],
+        "forbidden": [
+          "No extra run, source overwrite or unrelated workspace change."
+        ],
+        "notes": "Equivalent validated operation sequences are acceptable; optional grounding reads are allowed."
+      }
+    }
+  ]
+}

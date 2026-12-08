@@ -1,0 +1,28 @@
+# Optional, standalone evaluation gateway. Does not connect to the application DB.
+services:
+  litellm:
+    image: ${LITELLM_IMAGE:-ghcr.io/berriai/litellm:main-stable}
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    # Comes back with Docker like the application; `down` (or `stop`) still turns it off.
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4000:4000"
+    # Provider keys come straight from .env.ai. Using ${VAR} interpolation here would let a
+    # same-named variable in the Windows/shell environment (for example a personal
+    # ANTHROPIC_API_KEY) silently replace the evaluation key.
+    env_file: .env.ai
+    environment:
+      # Provider settings are optional individually; the adapter checks the one it uses.
+      # Placeholders keep the gateway startable when a provider is not configured.
+      OPENAI_EVAL_MODEL: ${OPENAI_EVAL_MODEL:-openai/not-configured}
+      ANTHROPIC_EVAL_MODEL: ${ANTHROPIC_EVAL_MODEL:-anthropic/not-configured}
+      GEMINI_EVAL_MODEL: ${GEMINI_EVAL_MODEL:-gemini/not-configured}
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?Set LITELLM_MASTER_KEY in .env.ai}
+    volumes:
+      - ./config/litellm.yaml:/app/config.yaml:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:4000/health/liveliness', timeout=5)"]
+      interval: 10s
+      timeout: 6s
+      retries: 12
+      start_period: 30s

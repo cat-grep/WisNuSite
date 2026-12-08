@@ -1,0 +1,128 @@
+# WisNuSite — AI-assisted nuclear siting screening for Wisconsin
+
+WisNuSite is a web GIS for exploring and screening the geographic data behind nuclear siting
+questions in Wisconsin. Residents can overlay infrastructure, population density and sensitive
+facilities, inspect any 100 m cell and check where each layer comes from. Analysts can prepare
+layers (threshold, buffer, rasterize), run weighted overlays on a statewide 100 m grid, and compare
+runs with a full record of how every result was made. An optional AI assistant carries out the same
+steps from plain-language requests, and every change waits for the user's approval.
+
+Results are relative screening outcomes under stated assumptions. They are not licensing,
+engineering or site-selection conclusions.
+
+**Technologies:** HTML/CSS/JavaScript, nginx, Python/FastAPI, PostgreSQL/PostGIS, GDAL/NumPy,
+LiteLLM, Geoapify, Docker Compose, pytest/Playwright.
+
+## What it does
+
+- **Map and catalog.** Browse the imported datasets and prepared layers, switch them on and off,
+  style them, and read each layer's source, publisher, preprocessing and limitations.
+- **Study area.** Analyze the whole state, or counties and municipalities chosen by name.
+- **Preparation tools.** Threshold, Buffer, Rasterize and Polygon to point run as background jobs and
+  add new layers named after their steps; identical earlier results are reused.
+- **Overlay.** Exclude layers and weighted Add layers on the EPSG:3071, 100 m grid (about 14.5
+  million cells statewide); click any cell to see why it scored as it did.
+- **Scenarios and runs.** Save versions of a scenario, keep a history of runs, and export a run's
+  GeoTIFF, summary CSV and results by county or municipality.
+- **Compare.** Put two runs side by side or as a difference map, with a summary of what changed,
+  where and why, and a printable comparison report.
+- **AI assistant (optional).** Finds, adds and prepares layers, sets the study area, runs overlays
+  and explains results through the same server operations as the interface.
+
+## Data
+
+**The datasets are not included in this repository.** WisNuSite was developed with 55 Wisconsin
+datasets from public agencies (HIFLD, USGS, USDA, EPA, FEMA, U.S. Census, Wisconsin DNR, DATCP,
+WisDOT and others), plus a few sources whose terms restrict redistribution (for example TomTom park
+data and the World Database on Protected Areas). Each dataset remains under its publisher's terms.
+
+- [config/DataDictionary_Import.csv](config/DataDictionary_Import.csv) lists the datasets used, their
+  publishers, source links and the file names the importer expects.
+- [config/catalog/layer_metadata.csv](config/catalog/layer_metadata.csv) holds the documentation shown
+  in each layer's Information card.
+- To use your own data, put the files in `data/`, describe them in a dictionary CSV (template:
+  [DataDictionary_Import.example.csv](config/DataDictionary_Import.example.csv)) and run the importer;
+  see [Data import](docs/DATA_IMPORT.md).
+
+## Quick start
+
+Requirements: Docker Desktop (Windows or macOS) or Docker Engine with the Compose plugin (Linux).
+The database image is amd64; Apple Silicon runs it under emulation, which is slower.
+
+1. Copy the configuration template and set `POSTGRES_PASSWORD` to a long random value of letters
+   and digits. Change `POSTGRES_PORT`, `API_PORT` or `FRONTEND_PORT` if the defaults are taken.
+
+   ```sh
+   cp .env.example .env            # PowerShell: Copy-Item .env.example .env
+   ```
+
+2. Start the database, API and interface:
+
+   ```sh
+   docker compose up -d --build --wait
+   ```
+
+3. Import administrative boundaries and your datasets
+   ([Data import](docs/DATA_IMPORT.md)):
+
+   ```sh
+   docker compose --profile tools run --rm gis python3 /scripts/import_all.py --check
+   docker compose --profile tools run --rm gis python3 /scripts/import_all.py --load
+   ```
+
+4. Open http://localhost:8080. API documentation is at http://localhost:8000/docs, and
+   http://localhost:8000/health checks the database.
+
+`docker compose down` stops the services and keeps the database volume; `docker compose down -v`
+deletes it. Without an AI key the application runs fully manually.
+
+### Optional services
+
+- **Address search.** Create a free key at https://myprojects.geoapify.com/, add
+  `GEOAPIFY_API_KEY=...` to `.env` and restart the API. Search text is sent to Geoapify; the key
+  stays on the server.
+- **AI assistant.** Copy `.env.ai.example` to `.env.ai`, add your own provider key and start the
+  LiteLLM gateway; see [Model setup](docs/AI_MODEL_SETUP.md).
+- **Imagery.** USGS Imagery Only tiles can be shown under the map (Reference → Imagery); no key is
+  needed.
+
+Never commit `.env` or `.env.ai`; both are ignored by Git.
+
+## Architecture
+
+![Current architecture](docs/SystemArchitecture_current.png)
+
+| Component | Implementation |
+| --- | --- |
+| Frontend | HTML/CSS/JavaScript with an SVG map, served by nginx; Lucide icons bundled locally |
+| Map images | Rendered by the backend per view in Web Mercator (EPSG:3857) |
+| Backend | FastAPI with GDAL and NumPy: catalog, preparation jobs, overlay, rendering, cell queries, exports, comparison and the assistant controller |
+| Storage | PostgreSQL 17 with PostGIS 3.5 and PostGIS Raster (in-database 256 × 256 tiles) |
+| Analysis | EPSG:3071 (Wisconsin Transverse Mercator), shared 100 m reference grid |
+| AI | Optional LiteLLM gateway to OpenAI, Anthropic Claude or Google Gemini models |
+| Deployment | Docker Compose, local; tested on Windows 11 amd64 |
+
+The source of the diagram is [docs/SystemArchitecture_current.html](docs/SystemArchitecture_current.html);
+[SystemArchitecture.png](SystemArchitecture.png) is the original proposal diagram.
+
+## Documentation
+
+| Document | Contents |
+| --- | --- |
+| [Frontend](frontend/README.md) | Map, layers, preparation, scenarios, runs and comparison in the interface |
+| [Backend](docs/BACKEND.md) | API, storage, preparation tools, overlay rules, known data issues and tests |
+| [Data import](docs/DATA_IMPORT.md) | Batch import, validation, boundaries and source exceptions |
+| [Data layers](data/README.md) | What goes in `data/` and what to record for each dataset |
+| [Development](docs/DEVELOPMENT.md) | Developer setup, tests, backup and restore, maintenance |
+| [Feature specification](docs/SYSTEM_FEATURES.md) | Interface, shared UI and AI operations, analysis model and rules |
+| [Comparing runs](docs/COMPARE_DESIGN.md) | Comparison engine, assistant on the Compare page, comparison report |
+| [Model setup](docs/AI_MODEL_SETUP.md) | Optional LiteLLM gateway, credentials, request limits and model choice |
+| [AI development and evaluation](docs/AI_EVALUATION_PLAN.md) | Evaluation design, scoring and acceptance |
+| [AI evaluation cases](docs/AI_EVALUATION_CASES.md) | The 50-case evaluation bank; sources under `evals/assistant/` |
+| [AI experiment record](docs/AI_EXPERIMENTS.md) | Evaluation rounds, results and scoring corrections |
+
+## License
+
+The code and documentation are released under the [MIT License](LICENSE). Lucide icons keep their
+own license ([frontend/vendor/lucide/LICENSE](frontend/vendor/lucide/LICENSE)). The license does not
+cover any dataset: each is subject to its publisher's terms.

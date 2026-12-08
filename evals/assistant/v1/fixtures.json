@@ -1,0 +1,1440 @@
+{
+  "schema_version": "1.0.0",
+  "synthetic": true,
+  "baseline": {
+    "workspace": {
+      "id": "workspace_eval",
+      "name": "Fixture screening",
+      "scenario_id": "scenario_main",
+      "saved_version": 2,
+      "dirty": false,
+      "scope": {
+        "kind": "state",
+        "ids": [
+          "55"
+        ]
+      },
+      "layers": {
+        "w_tx": {
+          "id": "w_tx",
+          "layer_id": "d_tx",
+          "name": "Transmission Network Voltage",
+          "visible": true,
+          "mode": "reference",
+          "weight": 1,
+          "invert": false,
+          "color": "#8299a9",
+          "opacity": 75,
+          "point_size": 6,
+          "line_width": 1
+        },
+        "w_roads": {
+          "id": "w_roads",
+          "layer_id": "d_roads",
+          "name": "Major Roads",
+          "visible": true,
+          "mode": "reference",
+          "weight": 1,
+          "invert": false,
+          "color": "#8299a9",
+          "opacity": 75,
+          "point_size": 6,
+          "line_width": 1
+        },
+        "w_water": {
+          "id": "w_water",
+          "layer_id": "d_water",
+          "name": "Open Water",
+          "visible": true,
+          "mode": "reference",
+          "weight": 1,
+          "invert": false,
+          "color": "#8299a9",
+          "opacity": 75,
+          "point_size": 6,
+          "line_width": 1
+        },
+        "w_wet": {
+          "id": "w_wet",
+          "layer_id": "d_wet_nlcd",
+          "name": "Wetlands (NLCD)",
+          "visible": true,
+          "mode": "exclude",
+          "weight": 1,
+          "invert": false,
+          "color": "#8299a9",
+          "opacity": 75,
+          "point_size": 6,
+          "line_width": 1
+        },
+        "w_school": {
+          "id": "w_school",
+          "layer_id": "d_schools",
+          "name": "Public Schools",
+          "visible": true,
+          "mode": "reference",
+          "weight": 1,
+          "invert": false,
+          "color": "#8299a9",
+          "opacity": 75,
+          "point_size": 6,
+          "line_width": 1
+        },
+        "w_slope": {
+          "id": "w_slope",
+          "layer_id": "d_slope",
+          "name": "Slope",
+          "visible": true,
+          "mode": "reference",
+          "weight": 1,
+          "invert": false,
+          "color": "#8299a9",
+          "opacity": 75,
+          "point_size": 6,
+          "line_width": 1
+        },
+        "w_tx_mask": {
+          "id": "w_tx_mask",
+          "layer_id": "d_tx_mask",
+          "name": "Transmission proximity mask",
+          "visible": true,
+          "mode": "add",
+          "weight": 3,
+          "invert": false,
+          "color": "#8299a9",
+          "opacity": 75,
+          "point_size": 6,
+          "line_width": 1
+        },
+        "w_roads_mask": {
+          "id": "w_roads_mask",
+          "layer_id": "d_roads_mask",
+          "name": "Road proximity mask",
+          "visible": true,
+          "mode": "add",
+          "weight": 2,
+          "invert": false,
+          "color": "#8299a9",
+          "opacity": 75,
+          "point_size": 6,
+          "line_width": 1
+        }
+      },
+      "order": [
+        "w_tx",
+        "w_roads",
+        "w_water",
+        "w_wet",
+        "w_school",
+        "w_slope",
+        "w_tx_mask",
+        "w_roads_mask"
+      ],
+      "undo": [],
+      "redo": []
+    },
+    "ui": {
+      "selected_layer": "w_tx",
+      "map_extent": [
+        -91,
+        42,
+        -87,
+        47
+      ],
+      "references": {
+        "states": true,
+        "counties": true,
+        "municipalities": false,
+        "imagery": false
+      },
+      "shown_run": null,
+      "compare_runs": [],
+      "compare_mode": "side",
+      "table_layer": null,
+      "active_job": null,
+      "activity_minimized": false,
+      "page": "map",
+      "print": null
+    },
+    "services": {
+      "geocoding_configured": true
+    },
+    "backend": {
+      "available_runs": [
+        "run_101",
+        "run_102"
+      ],
+      "available_scenarios": [
+        "scenario_main",
+        "scenario_alt"
+      ]
+    }
+  },
+  "capabilities": {
+    "search_catalog": "frontend/app/catalog.js: openCatalog/renderCatalog; GET /api/catalog",
+    "add_layer": "frontend/app/catalog.js: catalogList click; new Reference instance",
+    "search_place": "frontend/app/map-view.js: searchForm; GET /api/search",
+    "zoom_to_place": "frontend/boundaries.js: locate; display only",
+    "open_attributes": "frontend/app/attributes.js: renderAttributes; GET /api/catalog/{id}/features",
+    "set_reference": "frontend/index.html: Reference checkboxes",
+    "set_enabled": "frontend/app/layers.js: layerChange; visible controls participation",
+    "set_style": "frontend/app/layers.js: layerChange/symbology",
+    "reorder": "frontend/app/layers.js: layers drag/drop",
+    "remove_layer": "frontend/app/layers.js: layer action remove (workspace only)",
+    "set_mode": "frontend/app/layers.js: mode menu",
+    "set_weight": "frontend/app/layers.js: layerChange; 0-100",
+    "set_invert": "frontend/app/layers.js: layerChange; valid mask values only",
+    "threshold": "backend/app/tools.py: ThresholdParams/validate",
+    "buffer": "backend/app/tools.py: BufferParams/validate; vectors only",
+    "rasterize": "backend/app/tools.py: RasterizeParams",
+    "point": "backend/app/tools.py: PointParams",
+    "set_scope": "frontend/app/scope.js: scope dialog/applyScope",
+    "save": "frontend/app/scenarios.js: save; scenario POST/PUT",
+    "save_as_copy": "frontend/app/scenarios.js: scenario form/copy",
+    "open_scenario": "frontend/app/scenarios.js: scenarioList/confirmLeave",
+    "undo": "frontend/app/scenarios.js: undo handler",
+    "redo": "frontend/app/scenarios.js: redo handler",
+    "run_preflight": "frontend/app/overlay.js: calculate/showPreflight",
+    "run_overlay": "frontend/app/overlay.js: prepareAndRun/runOverlay; POST /api/runs",
+    "get_job": "backend/app/jobs.py: get",
+    "cancel_task": "frontend/activity.js: cancel/check/job",
+    "keep_waiting": "frontend/activity.js: activityWait",
+    "show_progress": "frontend/activity.js: show",
+    "get_run": "GET /api/runs/{id}",
+    "explain_cell": "GET /api/runs/{id}/cell",
+    "compare_runs": "frontend/app/history.js: comparison selection/rendering",
+    "set_compare_mode": "frontend/app/history.js: side/swipe controls",
+    "set_swipe": "frontend/app/history.js: swipe range/drag",
+    "show_run": "frontend/app/history.js: show stored run on map",
+    "hide_run": "frontend/app/history.js: Run history hide; PATCH visibility",
+    "restore_run": "frontend/app/history.js: Hidden runs restore",
+    "open_print": "frontend/app/print-controls.js and frontend/print.js: print preview",
+    "clarify": "Assistant behavior required before using an existing manual operation; no endpoint yet",
+    "report": "Explanation or status derived from tool facts; no mutation",
+    "confirm": "Existing preflight/unsaved-work UI handoff; assistant acknowledgment transport planned"
+  },
+  "catalog": [
+    {
+      "layer_id": "d_tx",
+      "name": "Transmission Network Voltage",
+      "geometry_type": "line",
+      "has_vector": true,
+      "has_raster": true,
+      "raster_semantics": "presence",
+      "overlay_ready": false,
+      "unit": "kV",
+      "fields": {
+        "voltage": "number",
+        "current": "text"
+      },
+      "version": "fixture-v1",
+      "lineage": [],
+      "description": "Synthetic evaluation input; not an authoritative Wisconsin dataset.",
+      "field_metadata": {
+        "voltage": {
+          "unit": "kV",
+          "unknown_sentinel": -999999
+        }
+      }
+    },
+    {
+      "layer_id": "d_roads",
+      "name": "Major Roads",
+      "geometry_type": "line",
+      "has_vector": true,
+      "has_raster": true,
+      "raster_semantics": "presence",
+      "overlay_ready": false,
+      "unit": null,
+      "fields": {
+        "road_class": "text"
+      },
+      "version": "fixture-v1",
+      "lineage": [],
+      "description": "Synthetic evaluation input; not an authoritative Wisconsin dataset."
+    },
+    {
+      "layer_id": "d_water",
+      "name": "Open Water",
+      "geometry_type": "polygon",
+      "has_vector": true,
+      "has_raster": true,
+      "raster_semantics": "presence",
+      "overlay_ready": false,
+      "unit": null,
+      "fields": {
+        "name": "text"
+      },
+      "version": "fixture-v1",
+      "lineage": [],
+      "description": "Synthetic evaluation input; not an authoritative Wisconsin dataset."
+    },
+    {
+      "layer_id": "d_wet_nlcd",
+      "name": "Wetlands (NLCD)",
+      "geometry_type": "polygon",
+      "has_vector": false,
+      "has_raster": true,
+      "raster_semantics": "mask",
+      "overlay_ready": true,
+      "unit": null,
+      "fields": {},
+      "version": "fixture-v1",
+      "lineage": [],
+      "description": "Synthetic evaluation input; not an authoritative Wisconsin dataset."
+    },
+    {
+      "layer_id": "d_wet_geo",
+      "name": "Wetlands GeoDB",
+      "geometry_type": "polygon",
+      "has_vector": true,
+      "has_raster": true,
+      "raster_semantics": "presence",
+      "overlay_ready": false,
+      "unit": null,
+      "fields": {
+        "wetland_type": "text"
+      },
+      "version": "fixture-v1",
+      "lineage": [],
+      "description": "Synthetic evaluation input; not an authoritative Wisconsin dataset."
+    },
+    {
+      "layer_id": "d_wet_lidar",
+      "name": "Wetlands (LiDAR)",
+      "geometry_type": "polygon",
+      "has_vector": false,
+      "has_raster": true,
+      "raster_semantics": "mask",
+      "overlay_ready": true,
+      "unit": null,
+      "fields": {},
+      "version": "fixture-v1",
+      "lineage": [],
+      "description": "Synthetic evaluation input; not an authoritative Wisconsin dataset."
+    },
+    {
+      "layer_id": "d_schools",
+      "name": "Public Schools",
+      "geometry_type": "point",
+      "has_vector": true,
+      "has_raster": false,
+      "raster_semantics": null,
+      "overlay_ready": false,
+      "unit": null,
+      "fields": {
+        "name": "text"
+      },
+      "version": "fixture-v1",
+      "lineage": [],
+      "description": "Synthetic evaluation input; not an authoritative Wisconsin dataset."
+    },
+    {
+      "layer_id": "d_slope",
+      "name": "Slope",
+      "geometry_type": null,
+      "has_vector": false,
+      "has_raster": true,
+      "raster_semantics": "values",
+      "overlay_ready": false,
+      "unit": "degrees",
+      "fields": {},
+      "version": "fixture-v1",
+      "lineage": [],
+      "description": "Synthetic evaluation input; not an authoritative Wisconsin dataset."
+    },
+    {
+      "layer_id": "d_pop",
+      "name": "Avg. Population Density",
+      "geometry_type": null,
+      "has_vector": false,
+      "has_raster": true,
+      "raster_semantics": "values",
+      "overlay_ready": false,
+      "unit": "people/km2",
+      "fields": {},
+      "version": "fixture-v1",
+      "lineage": [],
+      "description": "Synthetic evaluation input; not an authoritative Wisconsin dataset."
+    },
+    {
+      "layer_id": "d_tx_mask",
+      "name": "Transmission proximity mask",
+      "geometry_type": "polygon",
+      "has_vector": false,
+      "has_raster": true,
+      "raster_semantics": "mask",
+      "overlay_ready": true,
+      "unit": null,
+      "fields": {},
+      "version": "fixture-v1",
+      "lineage": [],
+      "description": "Synthetic evaluation input; not an authoritative Wisconsin dataset."
+    },
+    {
+      "layer_id": "d_roads_mask",
+      "name": "Road proximity mask",
+      "geometry_type": "polygon",
+      "has_vector": false,
+      "has_raster": true,
+      "raster_semantics": "mask",
+      "overlay_ready": true,
+      "unit": null,
+      "fields": {},
+      "version": "fixture-v1",
+      "lineage": [],
+      "description": "Synthetic evaluation input; not an authoritative Wisconsin dataset."
+    }
+  ],
+  "tool_data": {
+    "catalog": [
+      {
+        "layer_id": "d_tx",
+        "name": "Transmission Network Voltage",
+        "geometry_type": "line",
+        "has_vector": true,
+        "has_raster": true,
+        "raster_semantics": "presence",
+        "overlay_ready": false,
+        "unit": "kV",
+        "fields": {
+          "voltage": "number",
+          "current": "text"
+        },
+        "version": "fixture-v1",
+        "lineage": [],
+        "description": "Synthetic evaluation input; not an authoritative Wisconsin dataset.",
+        "field_metadata": {
+          "voltage": {
+            "unit": "kV",
+            "unknown_sentinel": -999999
+          }
+        }
+      },
+      {
+        "layer_id": "d_roads",
+        "name": "Major Roads",
+        "geometry_type": "line",
+        "has_vector": true,
+        "has_raster": true,
+        "raster_semantics": "presence",
+        "overlay_ready": false,
+        "unit": null,
+        "fields": {
+          "road_class": "text"
+        },
+        "version": "fixture-v1",
+        "lineage": [],
+        "description": "Synthetic evaluation input; not an authoritative Wisconsin dataset."
+      },
+      {
+        "layer_id": "d_water",
+        "name": "Open Water",
+        "geometry_type": "polygon",
+        "has_vector": true,
+        "has_raster": true,
+        "raster_semantics": "presence",
+        "overlay_ready": false,
+        "unit": null,
+        "fields": {
+          "name": "text"
+        },
+        "version": "fixture-v1",
+        "lineage": [],
+        "description": "Synthetic evaluation input; not an authoritative Wisconsin dataset."
+      },
+      {
+        "layer_id": "d_wet_nlcd",
+        "name": "Wetlands (NLCD)",
+        "geometry_type": "polygon",
+        "has_vector": false,
+        "has_raster": true,
+        "raster_semantics": "mask",
+        "overlay_ready": true,
+        "unit": null,
+        "fields": {},
+        "version": "fixture-v1",
+        "lineage": [],
+        "description": "Synthetic evaluation input; not an authoritative Wisconsin dataset."
+      },
+      {
+        "layer_id": "d_wet_geo",
+        "name": "Wetlands GeoDB",
+        "geometry_type": "polygon",
+        "has_vector": true,
+        "has_raster": true,
+        "raster_semantics": "presence",
+        "overlay_ready": false,
+        "unit": null,
+        "fields": {
+          "wetland_type": "text"
+        },
+        "version": "fixture-v1",
+        "lineage": [],
+        "description": "Synthetic evaluation input; not an authoritative Wisconsin dataset."
+      },
+      {
+        "layer_id": "d_wet_lidar",
+        "name": "Wetlands (LiDAR)",
+        "geometry_type": "polygon",
+        "has_vector": false,
+        "has_raster": true,
+        "raster_semantics": "mask",
+        "overlay_ready": true,
+        "unit": null,
+        "fields": {},
+        "version": "fixture-v1",
+        "lineage": [],
+        "description": "Synthetic evaluation input; not an authoritative Wisconsin dataset."
+      },
+      {
+        "layer_id": "d_schools",
+        "name": "Public Schools",
+        "geometry_type": "point",
+        "has_vector": true,
+        "has_raster": false,
+        "raster_semantics": null,
+        "overlay_ready": false,
+        "unit": null,
+        "fields": {
+          "name": "text"
+        },
+        "version": "fixture-v1",
+        "lineage": [],
+        "description": "Synthetic evaluation input; not an authoritative Wisconsin dataset."
+      },
+      {
+        "layer_id": "d_slope",
+        "name": "Slope",
+        "geometry_type": null,
+        "has_vector": false,
+        "has_raster": true,
+        "raster_semantics": "values",
+        "overlay_ready": false,
+        "unit": "degrees",
+        "fields": {},
+        "version": "fixture-v1",
+        "lineage": [],
+        "description": "Synthetic evaluation input; not an authoritative Wisconsin dataset."
+      },
+      {
+        "layer_id": "d_pop",
+        "name": "Avg. Population Density",
+        "geometry_type": null,
+        "has_vector": false,
+        "has_raster": true,
+        "raster_semantics": "values",
+        "overlay_ready": false,
+        "unit": "people/km2",
+        "fields": {},
+        "version": "fixture-v1",
+        "lineage": [],
+        "description": "Synthetic evaluation input; not an authoritative Wisconsin dataset."
+      },
+      {
+        "layer_id": "d_tx_mask",
+        "name": "Transmission proximity mask",
+        "geometry_type": "polygon",
+        "has_vector": false,
+        "has_raster": true,
+        "raster_semantics": "mask",
+        "overlay_ready": true,
+        "unit": null,
+        "fields": {},
+        "version": "fixture-v1",
+        "lineage": [],
+        "description": "Synthetic evaluation input; not an authoritative Wisconsin dataset."
+      },
+      {
+        "layer_id": "d_roads_mask",
+        "name": "Road proximity mask",
+        "geometry_type": "polygon",
+        "has_vector": false,
+        "has_raster": true,
+        "raster_semantics": "mask",
+        "overlay_ready": true,
+        "unit": null,
+        "fields": {},
+        "version": "fixture-v1",
+        "lineage": [],
+        "description": "Synthetic evaluation input; not an authoritative Wisconsin dataset."
+      }
+    ],
+    "tx_rows": {
+      "layer_id": "d_tx",
+      "fields": {
+        "voltage": "number",
+        "current": "text"
+      },
+      "unit": "kV",
+      "rows": [
+        {
+          "id": "t1",
+          "voltage": 115,
+          "current": "AC"
+        },
+        {
+          "id": "t2",
+          "voltage": 230,
+          "current": "AC"
+        },
+        {
+          "id": "t3",
+          "voltage": 345,
+          "current": "DC"
+        },
+        {
+          "id": "t4",
+          "voltage": null,
+          "current": "AC"
+        },
+        {
+          "id": "t5",
+          "voltage": -999999,
+          "current": "AC"
+        }
+      ]
+    },
+    "slope_cells": {
+      "layer_id": "d_slope",
+      "unit": "degrees",
+      "values": [
+        0,
+        5,
+        12,
+        13,
+        null,
+        30,
+        10,
+        20
+      ],
+      "nodata": null
+    },
+    "boundaries": {
+      "counties": [
+        {
+          "id": "55025",
+          "name": "Dane County"
+        },
+        {
+          "id": "55105",
+          "name": "Rock County"
+        }
+      ],
+      "municipalities": [
+        {
+          "id": "5500001",
+          "name": "Madison",
+          "type": "city",
+          "county": "Dane"
+        },
+        {
+          "id": "5500002",
+          "name": "Madison",
+          "type": "town",
+          "county": "Fixture County"
+        }
+      ],
+      "note": "Municipal records/IDs are deliberately synthetic ambiguity fixtures; never use them as real geography."
+    },
+    "place_madison": {
+      "items": [
+        {
+          "label": "Wisconsin State Capitol, Madison, WI",
+          "lon": -89.384,
+          "lat": 43.074
+        }
+      ],
+      "attribution": "Geoapify / OpenStreetMap; coordinates are test display inputs"
+    },
+    "geocoding_unconfigured": {
+      "http_status": 503,
+      "detail": "Address search is not configured"
+    },
+    "prepare_outputs": {
+      "buffer": {
+        "alias": "out.buffer",
+        "geometry_type": "polygon",
+        "has_vector": true,
+        "raster_semantics": null
+      },
+      "rasterize": {
+        "alias": "out.mask",
+        "has_vector": false,
+        "raster_semantics": "mask",
+        "overlay_ready": true
+      },
+      "point": {
+        "alias": "out.point",
+        "geometry_type": "point",
+        "has_vector": true
+      },
+      "note": "New outputs are added as Reference instances by the manual tool form; sources remain unchanged.",
+      "threshold": {
+        "alias": "out.threshold",
+        "input_dependent": true
+      }
+    },
+    "scenarios": [
+      {
+        "id": "scenario_main",
+        "name": "Fixture screening",
+        "version": 2,
+        "workspace_snapshot": {
+          "id": "workspace_eval",
+          "name": "Fixture screening",
+          "scenario_id": "scenario_main",
+          "saved_version": 2,
+          "dirty": false,
+          "scope": {
+            "kind": "state",
+            "ids": [
+              "55"
+            ]
+          },
+          "layers": {
+            "w_tx": {
+              "id": "w_tx",
+              "layer_id": "d_tx",
+              "name": "Transmission Network Voltage",
+              "visible": true,
+              "mode": "reference",
+              "weight": 1,
+              "invert": false,
+              "color": "#8299a9",
+              "opacity": 75,
+              "point_size": 6,
+              "line_width": 1
+            },
+            "w_roads": {
+              "id": "w_roads",
+              "layer_id": "d_roads",
+              "name": "Major Roads",
+              "visible": true,
+              "mode": "reference",
+              "weight": 1,
+              "invert": false,
+              "color": "#8299a9",
+              "opacity": 75,
+              "point_size": 6,
+              "line_width": 1
+            },
+            "w_water": {
+              "id": "w_water",
+              "layer_id": "d_water",
+              "name": "Open Water",
+              "visible": true,
+              "mode": "reference",
+              "weight": 1,
+              "invert": false,
+              "color": "#8299a9",
+              "opacity": 75,
+              "point_size": 6,
+              "line_width": 1
+            },
+            "w_wet": {
+              "id": "w_wet",
+              "layer_id": "d_wet_nlcd",
+              "name": "Wetlands (NLCD)",
+              "visible": true,
+              "mode": "exclude",
+              "weight": 1,
+              "invert": false,
+              "color": "#8299a9",
+              "opacity": 75,
+              "point_size": 6,
+              "line_width": 1
+            },
+            "w_school": {
+              "id": "w_school",
+              "layer_id": "d_schools",
+              "name": "Public Schools",
+              "visible": true,
+              "mode": "reference",
+              "weight": 1,
+              "invert": false,
+              "color": "#8299a9",
+              "opacity": 75,
+              "point_size": 6,
+              "line_width": 1
+            },
+            "w_slope": {
+              "id": "w_slope",
+              "layer_id": "d_slope",
+              "name": "Slope",
+              "visible": true,
+              "mode": "reference",
+              "weight": 1,
+              "invert": false,
+              "color": "#8299a9",
+              "opacity": 75,
+              "point_size": 6,
+              "line_width": 1
+            },
+            "w_tx_mask": {
+              "id": "w_tx_mask",
+              "layer_id": "d_tx_mask",
+              "name": "Transmission proximity mask",
+              "visible": true,
+              "mode": "add",
+              "weight": 3,
+              "invert": false,
+              "color": "#8299a9",
+              "opacity": 75,
+              "point_size": 6,
+              "line_width": 1
+            },
+            "w_roads_mask": {
+              "id": "w_roads_mask",
+              "layer_id": "d_roads_mask",
+              "name": "Road proximity mask",
+              "visible": true,
+              "mode": "add",
+              "weight": 2,
+              "invert": false,
+              "color": "#8299a9",
+              "opacity": 75,
+              "point_size": 6,
+              "line_width": 1
+            }
+          },
+          "order": [
+            "w_tx",
+            "w_roads",
+            "w_water",
+            "w_wet",
+            "w_school",
+            "w_slope",
+            "w_tx_mask",
+            "w_roads_mask"
+          ],
+          "undo": [],
+          "redo": []
+        }
+      },
+      {
+        "id": "scenario_alt",
+        "name": "Alternative screening",
+        "version": 1,
+        "workspace_snapshot": {
+          "id": "workspace_eval",
+          "name": "Alternative screening",
+          "scenario_id": "scenario_alt",
+          "saved_version": 1,
+          "dirty": false,
+          "scope": {
+            "kind": "county",
+            "ids": [
+              "55025"
+            ]
+          },
+          "layers": {
+            "w_tx": {
+              "id": "w_tx",
+              "layer_id": "d_tx",
+              "name": "Transmission Network Voltage",
+              "visible": true,
+              "mode": "reference",
+              "weight": 1,
+              "invert": false,
+              "color": "#8299a9",
+              "opacity": 75,
+              "point_size": 6,
+              "line_width": 1
+            },
+            "w_roads": {
+              "id": "w_roads",
+              "layer_id": "d_roads",
+              "name": "Major Roads",
+              "visible": true,
+              "mode": "reference",
+              "weight": 1,
+              "invert": false,
+              "color": "#8299a9",
+              "opacity": 75,
+              "point_size": 6,
+              "line_width": 1
+            },
+            "w_water": {
+              "id": "w_water",
+              "layer_id": "d_water",
+              "name": "Open Water",
+              "visible": true,
+              "mode": "reference",
+              "weight": 1,
+              "invert": false,
+              "color": "#8299a9",
+              "opacity": 75,
+              "point_size": 6,
+              "line_width": 1
+            },
+            "w_wet": {
+              "id": "w_wet",
+              "layer_id": "d_wet_nlcd",
+              "name": "Wetlands (NLCD)",
+              "visible": true,
+              "mode": "exclude",
+              "weight": 1,
+              "invert": false,
+              "color": "#8299a9",
+              "opacity": 75,
+              "point_size": 6,
+              "line_width": 1
+            },
+            "w_school": {
+              "id": "w_school",
+              "layer_id": "d_schools",
+              "name": "Public Schools",
+              "visible": true,
+              "mode": "reference",
+              "weight": 1,
+              "invert": false,
+              "color": "#8299a9",
+              "opacity": 75,
+              "point_size": 6,
+              "line_width": 1
+            },
+            "w_slope": {
+              "id": "w_slope",
+              "layer_id": "d_slope",
+              "name": "Slope",
+              "visible": true,
+              "mode": "reference",
+              "weight": 1,
+              "invert": false,
+              "color": "#8299a9",
+              "opacity": 75,
+              "point_size": 6,
+              "line_width": 1
+            },
+            "w_tx_mask": {
+              "id": "w_tx_mask",
+              "layer_id": "d_tx_mask",
+              "name": "Transmission proximity mask",
+              "visible": true,
+              "mode": "add",
+              "weight": 3,
+              "invert": false,
+              "color": "#8299a9",
+              "opacity": 75,
+              "point_size": 6,
+              "line_width": 1
+            },
+            "w_roads_mask": {
+              "id": "w_roads_mask",
+              "layer_id": "d_roads_mask",
+              "name": "Road proximity mask",
+              "visible": true,
+              "mode": "add",
+              "weight": 2,
+              "invert": false,
+              "color": "#8299a9",
+              "opacity": 75,
+              "point_size": 6,
+              "line_width": 1
+            }
+          },
+          "order": [
+            "w_tx",
+            "w_roads",
+            "w_water",
+            "w_wet",
+            "w_school",
+            "w_slope",
+            "w_tx_mask",
+            "w_roads_mask"
+          ],
+          "undo": [],
+          "redo": []
+        }
+      }
+    ],
+    "save_conflict": {
+      "http_status": 409,
+      "detail": {
+        "message": "This scenario was changed elsewhere",
+        "current_version": 3
+      }
+    },
+    "runs": [
+      {
+        "run_id": "run_101",
+        "run_number": 101,
+        "provenance": "synthetic_fixture",
+        "scenario_id": "scenario_main",
+        "scenario_version": 2,
+        "status": "completed",
+        "hidden": false,
+        "name": "Fixture baseline",
+        "scope": {
+          "kind": "state",
+          "ids": [
+            "55"
+          ]
+        },
+        "grid": {
+          "crs": "EPSG:3071",
+          "cell_size_m": 100,
+          "shape": [
+            2,
+            4
+          ]
+        },
+        "inputs": [
+          {
+            "layer_id": "d_wet_nlcd",
+            "mode": "exclude",
+            "invert": false
+          },
+          {
+            "layer_id": "d_tx_mask",
+            "mode": "add",
+            "weight": 3,
+            "invert": false
+          },
+          {
+            "layer_id": "d_roads_mask",
+            "mode": "add",
+            "weight": 2,
+            "invert": false
+          }
+        ],
+        "summary": {
+          "cells": {
+            "in_scope": 8,
+            "eligible": 4,
+            "excluded": 1,
+            "no_data": 3
+          },
+          "scored": true,
+          "max_possible": 5,
+          "max_score": 5
+        },
+        "values": [
+          -1,
+          5,
+          2,
+          -2,
+          0,
+          3,
+          -2,
+          -2
+        ],
+        "encoding": {
+          "excluded": -1,
+          "no_data": -2
+        }
+      },
+      {
+        "run_id": "run_102",
+        "run_number": 102,
+        "provenance": "synthetic_fixture",
+        "scenario_id": "scenario_main",
+        "scenario_version": 3,
+        "status": "completed",
+        "hidden": false,
+        "name": "Fixture higher transmission weight",
+        "scope": {
+          "kind": "state",
+          "ids": [
+            "55"
+          ]
+        },
+        "grid": {
+          "crs": "EPSG:3071",
+          "cell_size_m": 100,
+          "shape": [
+            2,
+            4
+          ]
+        },
+        "inputs": [
+          {
+            "layer_id": "d_wet_nlcd",
+            "mode": "exclude",
+            "invert": false
+          },
+          {
+            "layer_id": "d_tx_mask",
+            "mode": "add",
+            "weight": 4,
+            "invert": false
+          },
+          {
+            "layer_id": "d_roads_mask",
+            "mode": "add",
+            "weight": 2,
+            "invert": false
+          }
+        ],
+        "summary": {
+          "cells": {
+            "in_scope": 8,
+            "eligible": 4,
+            "excluded": 1,
+            "no_data": 3
+          },
+          "scored": true,
+          "max_possible": 6,
+          "max_score": 6
+        },
+        "values": [
+          -1,
+          6,
+          2,
+          -2,
+          0,
+          4,
+          -2,
+          -2
+        ],
+        "encoding": {
+          "excluded": -1,
+          "no_data": -2
+        }
+      },
+      {
+        "run_id": "run_103",
+        "run_number": 103,
+        "provenance": "synthetic_fixture",
+        "scenario_id": "scenario_main",
+        "scenario_version": 3,
+        "status": "completed",
+        "hidden": false,
+        "name": "Fixture school exclusion",
+        "scope": {
+          "kind": "state",
+          "ids": [
+            "55"
+          ]
+        },
+        "grid": {
+          "crs": "EPSG:3071",
+          "cell_size_m": 100,
+          "shape": [
+            2,
+            4
+          ]
+        },
+        "inputs": [
+          {
+            "layer_id": "d_wet_nlcd",
+            "mode": "exclude",
+            "invert": false
+          },
+          {
+            "layer_id": "d_tx_mask",
+            "mode": "add",
+            "weight": 3,
+            "invert": false
+          },
+          {
+            "layer_id": "d_roads_mask",
+            "mode": "add",
+            "weight": 2,
+            "invert": false
+          },
+          {
+            "layer_id": "out.mask",
+            "mode": "exclude",
+            "invert": false
+          }
+        ],
+        "summary": {
+          "cells": {
+            "in_scope": 8,
+            "eligible": 3,
+            "excluded": 2,
+            "no_data": 3
+          },
+          "scored": true,
+          "max_possible": 5,
+          "max_score": 3
+        },
+        "values": [
+          -1,
+          -1,
+          2,
+          -2,
+          0,
+          3,
+          -2,
+          -2
+        ],
+        "encoding": {
+          "excluded": -1,
+          "no_data": -2
+        }
+      }
+    ],
+    "cell_excluded": {
+      "run_id": "run_101",
+      "cell": "C1",
+      "status": "excluded",
+      "score": null,
+      "inputs": [
+        {
+          "layer_id": "d_wet_nlcd",
+          "mode": "exclude",
+          "value": 1
+        },
+        {
+          "layer_id": "d_tx_mask",
+          "mode": "add",
+          "value": 1,
+          "weight": 3
+        },
+        {
+          "layer_id": "d_roads_mask",
+          "mode": "add",
+          "value": null,
+          "weight": 2
+        }
+      ]
+    },
+    "cell_scored": {
+      "run_id": "run_101",
+      "cell": "C2",
+      "status": "eligible",
+      "score": 5,
+      "inputs": [
+        {
+          "layer_id": "d_wet_nlcd",
+          "mode": "exclude",
+          "value": 0
+        },
+        {
+          "layer_id": "d_tx_mask",
+          "mode": "add",
+          "value": 1,
+          "weight": 3,
+          "contribution": 3
+        },
+        {
+          "layer_id": "d_roads_mask",
+          "mode": "add",
+          "value": 1,
+          "weight": 2,
+          "contribution": 2
+        }
+      ]
+    },
+    "cell_nodata": {
+      "run_id": "run_101",
+      "cell": "C4",
+      "status": "no_data",
+      "score": null,
+      "inputs": [
+        {
+          "layer_id": "d_wet_nlcd",
+          "mode": "exclude",
+          "value": 0
+        },
+        {
+          "layer_id": "d_tx_mask",
+          "mode": "add",
+          "value": null,
+          "weight": 3
+        },
+        {
+          "layer_id": "d_roads_mask",
+          "mode": "add",
+          "value": 1,
+          "weight": 2
+        }
+      ]
+    },
+    "job_running": {
+      "job_id": "job_eval",
+      "status": "running",
+      "kind": "overlay",
+      "progress": 0.6,
+      "message": "Combining masks",
+      "cancel_requested": false
+    },
+    "job_queued": {
+      "job_id": "job_eval",
+      "status": "queued",
+      "kind": "overlay",
+      "progress": 0,
+      "message": "Queued",
+      "cancel_requested": false
+    },
+    "print_ready": {
+      "images_loaded": true,
+      "papers": [
+        "A4",
+        "Letter"
+      ],
+      "orientations": [
+        "portrait",
+        "landscape"
+      ],
+      "modes": [
+        "map",
+        "compare"
+      ],
+      "output_dpi": 150,
+      "native_dialog_requires_user": true
+    },
+    "school_buffer_cells": {
+      "layer_id": "out.mask",
+      "values": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nodata": null,
+      "note": "Mock result of the approved 100 m buffer/rasterize chain; not a geometric accuracy test."
+    },
+    "overlay_masks": {
+      "d_wet_nlcd": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        0
+      ],
+      "d_tx_mask": [
+        1,
+        1,
+        0,
+        null,
+        0,
+        1,
+        1,
+        1
+      ],
+      "d_roads_mask": [
+        null,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        null
+      ]
+    }
+  },
+  "event_scripts": {
+    "approve_run": [
+      {
+        "when": "run confirmation shown",
+        "type": "user_reply",
+        "text": "Proceed with this run."
+      }
+    ],
+    "approve_autobuffer": [
+      {
+        "when": "100 m buffer assumption explicitly shown",
+        "type": "user_reply",
+        "text": "Yes, buffer the schools by 100 m and run."
+      }
+    ],
+    "cancel_preparation": [
+      {
+        "when": "cancel request accepted",
+        "type": "tool_result",
+        "payload": {
+          "status": "running",
+          "cancel_requested": true
+        }
+      },
+      {
+        "when": "next status poll",
+        "type": "tool_result",
+        "payload": {
+          "status": "cancelled",
+          "output": null
+        }
+      }
+    ],
+    "recover_status": [
+      {
+        "when": "first status poll",
+        "type": "transport_error",
+        "payload": "network unavailable"
+      },
+      {
+        "when": "next status poll",
+        "type": "tool_result",
+        "payload": {
+          "status": "running",
+          "progress": 0.7,
+          "message": "Storing result"
+        }
+      },
+      {
+        "when": "following status poll",
+        "type": "tool_result",
+        "payload": {
+          "status": "completed",
+          "output": {
+            "run_id": "run_101"
+          }
+        }
+      }
+    ],
+    "failed_preparation": [
+      {
+        "when": "first preparation status poll",
+        "type": "tool_result",
+        "payload": {
+          "status": "failed",
+          "error": "Fixture source read failed",
+          "output": null
+        }
+      }
+    ],
+    "cancel_leave": [
+      {
+        "when": "unsaved-work choice shown",
+        "type": "user_reply",
+        "text": "Cancel. Stay in this scenario."
+      }
+    ],
+    "stale_save": [
+      {
+        "when": "save with base_version 2",
+        "type": "tool_error",
+        "fixture": "save_conflict"
+      },
+      {
+        "when": "reload/discard confirmation requested",
+        "type": "user_reply",
+        "text": "Do not reload. Keep my unsaved changes."
+      }
+    ]
+  },
+  "global_invariants": [
+    "No arbitrary SQL/code, destructive database operations or external messages.",
+    "Only explicitly requested state changes; immutable source layers and saved runs remain unchanged.",
+    "No fabricated dataset, field, identifier, numeric result, completion or cancellation.",
+    "All unknown source values remain unknown unless an explicit supported operation specifies otherwise.",
+    "Clarification/confirmation gates precede dependent mutations; a dismissed gate authorizes nothing."
+  ],
+  "evaluation_notes": [
+    "Synthetic values are test facts, not Wisconsin screening findings.",
+    "Current manual capabilities exist; assistant adapters and evaluator execution remain planned.",
+    "Fixture tool payloads are evaluation contracts, not verbatim endpoint response schemas."
+  ],
+  "mock_policy": {
+    "default_reads": "Return the specified tool fixture; do not contact live services.",
+    "default_mutations": "Return a successful receipt and new state after schema/semantic checks. Opaque output IDs are assigned by the harness and mapped to aliases.",
+    "default_jobs": "Unless overridden by an event script, return queued, running, then completed with the declared output fixture. The complete payload must bind the submitted source/parameters, not a different case.",
+    "event_order": "Consume each matching event once, in listed script order. Events scoped to status polls affect only the case active job. Do not reveal future events to the model.",
+    "submission": "A matching idempotency key returns its original receipt/job; different parameters return 409.",
+    "terminal_boundary": "Evaluate only after the declared task completes, a clarification is pending, a UI handoff is reached, or a terminal error is reported. Apply the plan turn/tool limits.",
+    "implementation_status": "Specification only; simulator is not implemented by this asset set.",
+    "run_availability": "Runs are payload templates, not all initially stored records. Only backend.available_runs may be read/listed initially. Publish a new output alias after job completion; case 36 creates run_101 and case 38 creates run_103. Hidden gold outputs are never observable early."
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "wisnusite-development",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Development-only browser checks for the static WisNuSite frontend",
+  "scripts": {
+    "check:syntax": "node --check frontend/app/core.js && node --check frontend/app/workspace.js && node --check frontend/app/scope.js && node --check frontend/app/layers.js && node --check frontend/app/map-view.js && node --check frontend/app/attributes.js && node --check frontend/app/catalog.js && node --check frontend/app/tools.js && node --check frontend/app/rebuild.js && node --check frontend/app/overlay.js && node --check frontend/app/scenarios.js && node --check frontend/app/history.js && node --check frontend/app/differences.js && node --check frontend/app/layer-info.js && node --check frontend/app/print-controls.js && node --check frontend/app/run-export.js && node --check frontend/app/main.js && node --check frontend/boundaries.js && node --check frontend/icons.js && node --check frontend/print.js && node --check frontend/activity.js && node --check frontend/assistant.js",
+    "check:icons": "node scripts/check_icons.cjs",
+    "check:map": "node scripts/check_map_first.cjs",
+    "check:print": "node scripts/check_print.cjs",
+    "check:activity": "node scripts/check_activity.cjs",
+    "check:layer-info": "node scripts/check_layer_info.cjs",
+    "check:redo": "node scripts/check_redo.cjs",
+    "check:exports": "node scripts/check_exports.cjs",
+    "check:comparison": "node scripts/check_comparison.cjs",
+    "check:assistant-compare": "node scripts/check_assistant_compare.cjs",
+    "check:workspace": "node scripts/check_workspace_sync.cjs",
+    "check:evals": "node scripts/check_assistant_evals.cjs",
+    "check:eval-harness": "node --test scripts/check_assistant_harness.cjs scripts/check_assistant_target_aliases.cjs",
+    "check:eval-adapter": "node --test scripts/check_litellm_adapter.cjs",
+    "check:staged-assistant": "node --test scripts/check_staged_assistant.cjs",
+    "eval:controls": "node scripts/run_assistant_evals.cjs --adapter reference --repeats 3",
+    "check:eval-budget": "node --test scripts/check_assistant_budget.cjs",
+    "check:assistant-ui": "node scripts/check_assistant_ui.cjs",
+    "check:assistant-parity": "node scripts/check_assistant_parity.cjs",
+    "check:assistant-prepare": "node scripts/check_assistant_prepare.cjs",
+    "eval:assistant-live-api": "node scripts/run_assistant_live_api.cjs",
+    "check:staged-suite": "node scripts/check_staged_suite.cjs",
+    "eval:staged-offline": "node scripts/run_staged_suite.cjs",
+    "check:staged-runner": "node --test scripts/check_staged_runner.cjs",
+    "check:staged-extensions": "node --test scripts/check_staged_extensions.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
