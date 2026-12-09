@@ -53,5 +53,3 @@ to avoid exposing private research outputs through retained history or direct en
   sending restricted or personal material. A local gateway does not make upstream inference local.
 - **Google Maps / Street View / Earth:** the app opens external location links; it does not
   redistribute those providers' imagery.
-
-See [public release review](PUBLIC_RELEASE.md) for Git history and publication checks.

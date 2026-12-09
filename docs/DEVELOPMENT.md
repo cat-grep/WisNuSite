@@ -187,8 +187,7 @@ Never commit local data, credentials or files with local drive paths. The reposi
 https://github.com/cat-grep/WisNuSite. GitHub is not a database backup. Keep upstream third-party
 licenses.
 
-Before changing repository visibility, follow [Public release review](PUBLIC_RELEASE.md).
-Inspect all branches/tags and GitHub-hosted artifacts; reviewing only the current checkout is
+Before changing repository visibility, inspect all branches/tags and GitHub-hosted artifacts; reviewing only the current checkout is
 insufficient. Keep historical backup/development branches private and avoid `push --all`/`--mirror`.
 
 ## Known gaps

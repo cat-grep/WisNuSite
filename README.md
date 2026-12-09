@@ -92,7 +92,7 @@ deletes it. Without an AI key the application runs fully manually.
 
 Never commit `.env` or `.env.ai`; both are ignored by Git. This Compose setup is for local use:
 the API has no authentication and uses the database owner. A public repository does not make the
-application ready for public hosting. See the [public release review](docs/PUBLIC_RELEASE.md).
+application ready for public hosting.
 
 ## Architecture
 
@@ -120,7 +120,6 @@ The source of the diagram is [docs/SystemArchitecture_current.html](docs/SystemA
 | [Data import](docs/DATA_IMPORT.md) | Batch import, validation, boundaries and source exceptions |
 | [Data layers](data/README.md) | What goes in `data/` and what to record for each dataset |
 | [Dataset rights](docs/DATA_RIGHTS.md) | Source-specific licensing evidence, unresolved permissions and derived-data handling |
-| [Public release review](docs/PUBLIC_RELEASE.md) | Documentation decisions, history findings and publication checks |
 | [Development](docs/DEVELOPMENT.md) | Developer setup, tests, backup and restore, maintenance |
 | [Feature specification](docs/SYSTEM_FEATURES.md) | Interface, shared UI and AI operations, analysis model and rules |
 | [Comparing runs](docs/COMPARE_DESIGN.md) | Comparison engine, assistant on the Compare page, comparison report |
