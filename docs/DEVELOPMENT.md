@@ -46,6 +46,8 @@ database, the import reports, checksums and the current commit. `sh scripts/hand
 <folder>` verifies the checksums and restores the package into a new install; it refuses a
 database that already holds data. A dump contains copies of the datasets and your own scenarios,
 runs and notes, so check each source's redistribution terms before sharing one.
+The full research database is not a public demo seed. See [Dataset rights](DATA_RIGHTS.md)
+for restrictions that can also apply to prepared layers and stored results.
 
 Without a shell, the same restore by hand:
 
@@ -184,6 +186,10 @@ Keep changes focused, run relevant checks, and review `git diff` before committi
 Never commit local data, credentials or files with local drive paths. The repository is
 https://github.com/cat-grep/WisNuSite. GitHub is not a database backup. Keep upstream third-party
 licenses.
+
+Before changing repository visibility, follow [Public release review](PUBLIC_RELEASE.md).
+Inspect all branches/tags and GitHub-hosted artifacts; reviewing only the current checkout is
+insufficient. Keep historical backup/development branches private and avoid `push --all`/`--mirror`.
 
 ## Known gaps
 

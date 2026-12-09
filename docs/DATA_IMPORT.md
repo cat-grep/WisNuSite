@@ -3,10 +3,14 @@
 ## CSV batch import (primary entry point)
 
 Maintain `config/import-common.json` and the dataset dictionary
-`config/DataDictionary_Import.csv` (this project's 56 rows, a copy of the master in
-`02_ProjectPlan/`); separate per-layer JSON files are no longer required. Compose mounts
+`config/DataDictionary_Import.csv` (56 source-inventory rows; research files are acquired
+separately); separate per-layer JSON files are no longer required. Compose mounts
 `config/` read-only at `/config`. Shared settings specify EPSG:3071, 100 m resolution, the
 reference grid, nearest-neighbor resampling, binary rasterization and missing-NoData policy.
+
+Check [Dataset rights](DATA_RIGHTS.md) and [the review register](../config/data_license_review.csv)
+before distributing inputs or derived outputs. Importing a source does not verify its license.
+The shared dictionary is a research inventory, not an automatic downloader or cleared demo list.
 
 ```powershell
 docker compose --profile tools run --rm gis python3 /scripts/import_all.py --check
@@ -47,7 +51,8 @@ Every input must carry a CRS; rasters without NoData follow `nodata_when_missing
 `--check` (the default) inventories paths, Shapefile sidecars and basic raster
 metadata only; it does not certify all geometry, CRS, preprocessing or database
 checks. `--load` processes and imports layers. Dataset Name must be unique; source
-URL, Publisher and original paths are retained in reports. Historical W: paths
+URL, Publisher and original paths are retained in reports; keep reports private until reviewed.
+Historical drive paths
 resolve by filename recursively under `data/`, excluding `processed/`. Missing or
 ambiguous files are errors; another extension is not guessed. Only empty fields
 mean an absent source. Files outside the CSV are not imported; the sample supplies

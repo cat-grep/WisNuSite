@@ -2,7 +2,7 @@
 
 This is an executable in-memory simulator, contract scorer and trace/report runner
 for all 50 v1 cases. It makes no GIS database changes and includes no provider SDK,
-credentials or network client. Real provider comparison has not been performed.
+credentials or network client. Optional provider adapters are separate; historical smoke tests are recorded in [AI experiments](../../../docs/AI_EXPERIMENTS.md). A controlled provider comparison has not been completed.
 
 ## Run
 
@@ -135,6 +135,6 @@ tool exposed to a model. A future provider adapter must not add one.
 - Models queueing, polling, cancellation, lost status, stale saves and failed preparation.
   It does not emulate wall-clock GDAL duration, streaming SSE, browser restart recovery,
   every UI action, real print dialogs or arbitrary preparation DAGs.
-- The next step is provider adapters with enforced budgets, followed by real-model
-  development/holdout runs and isolated browser/PostGIS parity tests. This code alone
+- Provider adapters, budget guards and application checks now exist separately. Their
+  results must be reported independently of simulator controls. This code alone
   cannot establish production readiness or name the best model.

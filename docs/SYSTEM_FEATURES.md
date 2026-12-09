@@ -1,6 +1,6 @@
 # Wisconsin nuclear siting screening system: feature specification
 
-Updated 2026-11-26. This specification records agreed frontend workflows, scenario
+Reviewed 2026-12-08. This specification records agreed frontend workflows, scenario
 models and backend contracts. It includes implemented and planned features; consult
 the frontend and backend guides for actual availability.
 
@@ -184,7 +184,10 @@ to 1 on the same binary surface are excluded instead.
   implicit statewide buffer.
 - Link result-table selections and map locations; synchronize ramps and legends.
 
-## 6. Local data uploads
+## 6. Local data uploads (planned)
+
+These are requirements for future work; the current UI does not accept file uploads.
+Source rights and retention must be reviewed before implementing a public upload workflow.
 
 - File selection, supported formats/sizes, progress, cancellation and success/error messages.
 - Target formats: GeoJSON, GeoPackage, Shapefile ZIP with sidecars, GeoTIFF. Mark
@@ -263,7 +266,8 @@ comparison and export. File-selection/download actions use UI handoffs.
 
 The assistant uses atomic shared operations,
 workspace identity/revisions, immutable preparation recipes, conflict-aware Undo,
-execution acknowledgments and durable events. Manual and AI tasks share visible
+execution acknowledgments and persisted job/run records. Assistant turns run in process;
+browser reload reconnection and durable workflow recovery are not implemented. Manual and AI tasks share visible
 progress, elapsed time, Keep waiting and Cancel task. Cancellation requests are
 distinct from confirmed cancellation; retained outputs and late completion must be
 reported accurately. Manual and assistant runs and preparation steps share the Activity panel.

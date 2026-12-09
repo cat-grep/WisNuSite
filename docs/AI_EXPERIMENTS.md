@@ -1,5 +1,13 @@
 # AI experiment record
 
+Historical research evidence, not current deployment instructions, model recommendations or
+authorization for further calls. Raw traces, ledgers and reviewer packets remain ignored and
+are not distributed here. They can contain prompts, workspace metadata and account information;
+review them separately before sharing. Experiment token counts are measurements, not account
+quotas or guaranteed costs. Account-specific balances and eligibility reports are omitted;
+experimental request/token measurements and scoring corrections are retained. Independent
+human review is not implied by automatic scores.
+
 Consolidated 2026-10-05. Historical evidence from isolated synthetic tests; these results do not establish production readiness. Original local trace directories and score revisions are retained below. Settings, next steps and gateway status in dated records describe those experiments, not current runtime state.
 
 Follow [the development and evaluation plan](AI_EVALUATION_PLAN.md) for current English-only scope, batch sequencing and quota gates. Experiment C below remains a deferred proposal, not an instruction to launch provider runs or raise limits.
@@ -137,8 +145,8 @@ results within this experiment.
 
 Report automatic passes, final-state correctness, invalid calls, confirmation
 behavior, attempts, token usage and latency separately. Strict task success remains
-pending independent human review. The user confirmed that complimentary usage
-applied to the first baseline; this does not prove future calls are free.
+pending independent human review. Returned token usage does not prove eligibility for
+complimentary usage or establish that future calls are free.
 
 ### Observed B result (exploratory)
 
@@ -273,9 +281,9 @@ GPT-5.4 mini 2026-03-17, low reasoning, maximum output 2,048 tokens. Three seque
 
 The 159 reasoning tokens are already included in output; cached input was zero. Canonical scoring accepts grounded names or IDs: I09/I10 returned observable IDs instead of verbatim names. This does not demonstrate literal-name compliance with the interpreter instruction. No full-suite, holdout, plan approval or execution claim is made; I13 remains a known failure pending B2.
 
-The batch cap was explicitly revised from 10,000 to 20,000 before any network call because conservative per-request reservations were approximately 11,500 tokens. The 100,000-token session ceiling and 250,000 reserve stayed unchanged. At completion the batch allowance was closed at its actual 3,712 tokens to prevent extra calls under B1.
+The batch cap was explicitly revised from 10,000 to 20,000 before any network call because conservative per-request reservations were approximately 11,500 tokens. The session ceiling and reserve stayed unchanged. At completion the batch allowance was closed at its actual 3,712 tokens to prevent extra calls under B1.
 
-User-reported baseline 23,093 + this batch 3,712 = 26,805 locally accounted tokens. This excludes other account activity and is not independently verified billing. No unknown usage remains.
+All three request reservations settled. These measurements are not independently verified billing and exclude other account activity.
 
 Local evidence under data/processed/assistant-evals (ignored by Git):
 
@@ -298,9 +306,8 @@ The generic interpretation instruction now distinguishes source datasets from wo
 | Input | 15,907 |
 | Output (includes reasoning) | 1,491 |
 | Total | 17,398 |
-| User baseline + B1 + B2 | 44,203 |
 
-All 13 reservations settled. B2's 40,000-token allowance was closed at actual usage after completion. B1+B2 consumed 21,110 of the 100,000-token additional session ceiling. Account totals exclude unobserved activity elsewhere; billing was not independently checked.
+All 13 reservations settled. B2's 40,000-token allowance was closed at actual usage after completion. B1+B2 consumed 21,110 tokens. These experiment totals exclude unobserved account activity; billing was not independently checked.
 
 Before the live batch, 31 relevant offline controller/budget tests and the 50-case bank validation passed. This is a single development regression after tuning against known failures, not a controlled A/B comparison, holdout estimate or proof of stable operation reliability. Next: B3 staged execution with explicitly simulated plan approval; later use unseen English paraphrases and repeated frozen trials to assess generalization.
 
@@ -322,7 +329,7 @@ Total usage: **5,300 tokens**; reasoning is included in output. The Run explanat
 
 No unexpected mutations or critical violations were observed by automatic checks. Independent human review remains pending, so strict success is unset. Simulated approval does not validate real user consent, browser confirmation, cancellation UX, database correctness or durable recovery. Single trials of previously seen cases do not establish generalization.
 
-The 30,000-token B3 allocation was closed at actual usage. B1+B2+B3 total 26,410 tokens against the 100,000 additional-session ceiling. Adding the user-reported 23,093 baseline gives 49,503 locally accounted tokens, excluding other account activity. No requests have unknown usage; billing was not independently inspected.
+The 30,000-token B3 allocation was closed at actual usage. B1+B2+B3 total 26,410 experiment tokens, excluding other account activity. No requests have unknown usage; billing was not independently inspected.
 
 Next: test unseen English phrasing and multi-turn clarification, complete independent review, and implement/mock-test browser plan confirmation and shared production operation contracts before live application mutations.
 
@@ -332,7 +339,7 @@ Eight new development probes, G01-G08, frozen before inference in evals/assistan
 
 B2 semantic prompt remains unchanged. The interpreter now accepts at most eight alternating user/assistant history messages (4,000 characters each); system/tool roles and extra fields are rejected. Only actual prior user text and the model clarification reach the second call, never expected actions. The controller and browser do not yet manage conversation history automatically.
 
-Maximum 10 model requests, 35,000-token allocation within the existing 100,000 session ceiling. Stop on the first failed case, with no automatic prompt tuning or retries. Canonical expected actions are validated offline before calls. New probes are author-created development checks, not an independent holdout or a statistically reliable generalization benchmark.
+Maximum 10 model requests, 35,000-token allocation within the existing session ceiling. Stop on the first failed case, with no automatic prompt tuning or retries. Canonical expected actions are validated offline before calls. New probes are author-created development checks, not an independent holdout or a statistically reliable generalization benchmark.
 
 ### B4 observed result
 
@@ -340,7 +347,7 @@ Evidence: data/processed/assistant-evals/generalization-2026-10-05T16-36-26-980Z
 
 G01 added Major Roads separately; G02 changed its opacity to 35; G03 hid Slope; G04 set Road proximity mask weight to 4; G05 selected Wisconsin statewide; G06 inverted Transmission proximity mask without other changes. G07 asked for the layer, then retained 35-percent opacity when the reply named Major Roads. G08 asked for the dataset, then added a new Open Water reference instance after the reply.
 
-Usage: 12,317 input + 907 output = **13,224 tokens**; all reservations settled. B1-B4 total 39,634; baseline plus tracked requests = 62,727, excluding unobserved account activity. The B4 allowance is closed at actual consumption. No new batch is enabled.
+Usage: 12,317 input + 907 output = **13,224 tokens**; all reservations settled. B1-B4 total 39,634 experiment tokens, excluding unobserved account activity. The B4 allowance is closed at actual consumption. No new batch is enabled.
 
 Limit: both dialogues explicitly request a question. They establish history carryover, not spontaneous detection of every ambiguity or robustness to stale state. G07's clarification suggested identifying a layer by selection, but this batch only tested an explicit name; selection-based replies need separate grounding checks. These author-written cases were unseen by the running model before this batch but are not a blinded independent holdout.
 
@@ -378,12 +385,11 @@ The live interpreter receives only request, observable context and cancellation 
 
 | Token accounting | Tokens |
 | --- | ---: |
-| New UTC-cycle baseline reported by owner | 0 |
 | Input | 32,758 |
 | Output (includes reasoning) | 2,160 |
 | Total | 34,918 |
 
-All 27 reservations settled; no unknown usage. The 60,000 allocation was closed at actual usage under the unchanged 100,000 session ceiling and 250,000 reserve. The prior UTC ledger was archived before initializing the new one. This local count excludes other account activity and is not independent billing verification.
+All 27 reservations settled; no unknown usage. The 60,000 allocation was closed at actual usage under the unchanged session ceiling and reserve. The prior UTC ledger was archived before initializing the new one. This local count excludes other account activity and is not independent billing verification.
 
 Evidence directories under data/processed/assistant-evals:
 
@@ -403,8 +409,8 @@ Coverage: 27 of 40 development cases now have live-model/controller evidence. Th
 Owner-approved batch V2G (60,000-token cap) for the M2 cases, model `openai/gpt-5.4-mini-2026-03-17`
 through the gateway, one interpreter call per case, scripted (not human) plan approval. The
 previous ledger cycle (2026-11-03, no unresolved requests) was archived as
-`budget-2026-11-03.json`; the new cycle starts at baseline 0 because no usage was known for the
-new UTC day, without reconciliation against the provider dashboard.
+`budget-2026-11-03.json`. The new cycle was not reconciled against the provider dashboard,
+so experiment usage cannot establish account-wide charges.
 
 | Attempt | Cases | Result | Change before the next attempt |
 | --- | --- | --- | --- |

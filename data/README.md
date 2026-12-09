@@ -1,6 +1,6 @@
 # Data layers
 
-Everything in `data/` except this README is ignored by Git: no dataset is distributed with the
+Everything in `data/` except this README is ignored by Git: no research dataset is distributed with the
 repository. Put your source files here; Compose mounts the folder read-only at `/source` for the
 importer (`gis` service) and the database. Shapefiles need their companion files (`.shx`, `.dbf`,
 and `.prj` for the source CRS), not just `.shp`.
@@ -40,4 +40,8 @@ The importer records sources, versions, CRS, counts and checksums in `imports.da
 Publisher, source, preprocessing and limitations shown in the interface come from
 [config/catalog/layer_metadata.csv](../config/catalog/layer_metadata.csv).
 
-Do not commit datasets whose terms restrict redistribution; link to the publisher instead.
+Do not commit research datasets or database/analysis exports; link to the publisher instead.
+Ignore rules do not remove previously tracked files or historical copies. The code's MIT license
+does not cover inputs or derived products. See [Dataset rights](../docs/DATA_RIGHTS.md) and the
+[per-row review register](../config/data_license_review.csv) before sharing a database, screenshot,
+report or public demo. Keep raw evaluation transcripts and user notes private unless reviewed.

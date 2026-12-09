@@ -33,8 +33,11 @@ LiteLLM, Geoapify, Docker Compose, pytest/Playwright.
 
 **The datasets are not included in this repository.** WisNuSite was developed with 55 Wisconsin
 datasets from public agencies (HIFLD, USGS, USDA, EPA, FEMA, U.S. Census, Wisconsin DNR, DATCP,
-WisDOT and others), plus a few sources whose terms restrict redistribution (for example TomTom park
-data and the World Database on Protected Areas). Each dataset remains under its publisher's terms.
+WisDOT and others), plus third-party sources including TomTom, Protected Planet, LandScan and
+HydroLAKES. Their rights differ: public access is not blanket permission to redistribute data.
+See [Dataset rights](docs/DATA_RIGHTS.md) and the [per-dataset review register](config/data_license_review.csv).
+Each dataset remains under its publisher's terms. The import inventory has 56 rows; the documented
+research catalog has 55 layers. Neither is a redistributable data package.
 
 - [config/DataDictionary_Import.csv](config/DataDictionary_Import.csv) lists the datasets used, their
   publishers, source links and the file names the importer expects.
@@ -68,6 +71,7 @@ The database image is amd64; Apple Silicon runs it under emulation, which is slo
    ```sh
    docker compose --profile tools run --rm gis python3 /scripts/import_all.py --check
    docker compose --profile tools run --rm gis python3 /scripts/import_all.py --load
+   docker compose up -d --force-recreate api
    ```
 
 4. Open http://localhost:8080. API documentation is at http://localhost:8000/docs, and
@@ -86,7 +90,9 @@ deletes it. Without an AI key the application runs fully manually.
 - **Imagery.** USGS Imagery Only tiles can be shown under the map (Reference → Imagery); no key is
   needed.
 
-Never commit `.env` or `.env.ai`; both are ignored by Git.
+Never commit `.env` or `.env.ai`; both are ignored by Git. This Compose setup is for local use:
+the API has no authentication and uses the database owner. A public repository does not make the
+application ready for public hosting. See the [public release review](docs/PUBLIC_RELEASE.md).
 
 ## Architecture
 
@@ -113,6 +119,8 @@ The source of the diagram is [docs/SystemArchitecture_current.html](docs/SystemA
 | [Backend](docs/BACKEND.md) | API, storage, preparation tools, overlay rules, known data issues and tests |
 | [Data import](docs/DATA_IMPORT.md) | Batch import, validation, boundaries and source exceptions |
 | [Data layers](data/README.md) | What goes in `data/` and what to record for each dataset |
+| [Dataset rights](docs/DATA_RIGHTS.md) | Source-specific licensing evidence, unresolved permissions and derived-data handling |
+| [Public release review](docs/PUBLIC_RELEASE.md) | Documentation decisions, history findings and publication checks |
 | [Development](docs/DEVELOPMENT.md) | Developer setup, tests, backup and restore, maintenance |
 | [Feature specification](docs/SYSTEM_FEATURES.md) | Interface, shared UI and AI operations, analysis model and rules |
 | [Comparing runs](docs/COMPARE_DESIGN.md) | Comparison engine, assistant on the Compare page, comparison report |

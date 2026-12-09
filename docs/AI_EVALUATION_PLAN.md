@@ -1,6 +1,6 @@
 # AI development and evaluation plan
 
-Updated 2026-11-26. The six-stage controller is integrated into the application. M4 evaluated intent contract version 2 live: 31 of 32 development cases, holdout 7 of 9 with two critical violations that were fixed afterwards, and a dual model review ([AI experiments](AI_EXPERIMENTS.md)). Contract versions 3 (layer finding) and 4 (comparing runs) have no cases yet; that round is the next evaluation step. The baseline list below is the 2026-10-05 state kept for the record. Current acceptance tests are English-only. This document owns development sequencing, batch budgets, scoring and comparison methodology.
+Reviewed 2026-12-08. The six-stage controller is integrated into the application. M4 evaluated intent contract version 2 live: 31 of 32 development cases, holdout 7 of 9 with two critical violations that were fixed afterwards ([AI experiments](AI_EXPERIMENTS.md)); independent human review remains pending. Contract versions 3 (layer finding) and 4 (comparing runs) have no cases yet; that round is the next evaluation step. The baseline list below is the 2026-10-05 state kept for the record. Current acceptance tests are English-only. This document owns development sequencing, batch budgets, scoring and comparison methodology.
 
 ## Development roadmap and batch budgets
 
@@ -25,31 +25,25 @@ Updated 2026-10-05. Product UI, assistant responses, documentation and acceptanc
 | 4. Staged execution | Test AI001, AI008, AI028 and AI036 in fresh simulated workspaces; then add threshold, buffer, rasterize and inversion contracts. | Receipts match observed state; unrelated settings and sources survive; failures and cancellation never produce false completion. |
 | 5. Application integration | Connect shared manual/AI operations, server validation, atomic revisions, idempotency, plan cards, visible progress, wait/cancel and recovery. Start with a mock interpreter and isolated PostGIS fixtures. | Manual and AI operations yield equivalent state and raster results. No duplicate jobs after retry; cancellation reports actual terminal status. |
 | 6. Feature coverage | Add scenarios, history, compare, navigation, explanations and print/export handoffs incrementally. | Each supported operation has a contract, deterministic test and evaluation case. Native dialogs remain user handoffs. |
-| 7. Objective comparison | Run 40 development cases in small batches; freeze implementation before the 10 holdout cases. Compare other models on identical supported contracts and context. | Separate per-case success, critical failures, clarification, latency, input/output usage and cost per successful task. Report human review separately. |
+| 7. Objective comparison | Run the supported cases within the current 44-case development split in small batches; freeze implementation before the 11-case holdout split. Compare other models on identical supported contracts and context. | Separate per-case success, critical failures, clarification, latency, input/output usage and cost per successful task. Report human review separately. |
 | 8. Release | Repeat the frozen supported suite three times when budget permits; complete independent review and deployment tests. | Meet evaluation-plan targets. Zero observed critical failures is required, not proof of zero future risk. Manual functionality works without an AI key. |
 
 Use milestone gates rather than a fixed deadline. MCP and multiple agents are not prerequisites. Defer additional providers until the OpenAI intent/controller baseline is stable. Unsupported controller capabilities must be reported separately from model failures.
 
-### Current quota and today's plan
+### Budget setup for a new evaluation
 
-The plan below starts from the tokens already used in the provider's daily quota cycle on 2026-10-05.
+Historical account quotas, usage baselines and daily allocations are not setup defaults or
+authorization for new requests. Keep account-specific information in the ignored local ledger.
+Before a paid batch, verify the provider's current billing/data-sharing terms, reconcile usage
+for the current UTC cycle, and explicitly allocate a model, request/output limits and budget.
+Use the [model setup guide](AI_MODEL_SETUP.md#token-budget-guard); no quota or free tier is
+guaranteed by this repository.
 
-| Item | Tokens |
-| --- | ---: |
-| Daily eligible-model group quota | 2,500,000 |
-| Reported baseline | 23,093 |
-| Remaining before reserve | 2,476,907 |
-| Proposed safety reserve | 250,000 |
-| Planning allowance after reserve | 2,226,907 |
-| Proposed additional testing ceiling today | 100,000 |
-
-The allowance is not a spending target. B0-B4 have now completed; the reported baseline does not include later tracked requests. B1-B4 used 39,634 tokens, bringing locally accounted usage to 62,727. Other account activity is not included.
-
-The incentive resets at 00:00 UTC (19:00 Chicago during daylight saving time). Eligible models/projects share the quota. A request crossing the quota is billed in full. Reconcile account usage and the current cycle before each batch, including other projects. See the official [data-sharing incentive terms](https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai).
-
-Count input plus output. Cached input and reasoning tokens are subsets and must not be added twice. Keep a reserve for reporting delays and unknown usage from failed requests. Pause other calls in the quota group during controlled testing, or subtract their reserved allowance. Local trace totals cannot guarantee the account's cost. Disable automatic retries and model fallback.
-
-B0 implements a persistent ledger keyed by UTC cycle. Record baseline usage and timestamp; reserve a conservative input bound plus maximum output before each call; settle actual usage afterwards. Retain reservations for unknown usage, lock across runners, and stop at either batch or daily ceiling. Token estimates require margin and are not exact billing counts. Reconcile the dashboard even with a local ledger.
+Count input plus output without adding cached or reasoning subsets twice. Reserve for unknown
+usage and other account activity. The ledger reserves a conservative bound before each call
+and settles actual usage afterwards; unresolved requests block new calls. Disable automatic
+retries/fallback, and never reset a ledger to regain allowance. Local limits are not a hard
+account-wide dollar cap.
 
 ### Provider batches and recorded usage
 
@@ -64,7 +58,7 @@ B0 implements a persistent ledger keyed by UTC cycle. Record baseline usage and 
 
 The table records per-batch allocations; settled usage, not the sum of historical caps, consumes the shared session ceiling. B0 now enforces limits from the local ledger; B1-B4 have completed and their allowances are closed. B3 passed four staged simulator checks with simulated approval; independent review and browser/PostGIS integration remain pending. Approve a batch allocation before running it. Stop on unknown usage, a critical failure, unexpected model calls or exhausted budget. Do not automatically consume contingency.
 
-After each batch, inspect evidence, reconcile actual tokens and decide whether another batch is useful. Separate semantic intent errors from execution defects. Later development batches should contain 5-10 cases, with budgets based on observed tool-loop costs. Do not immediately run 150 trials per model. Preserve the 10 holdout cases for the frozen comparison.
+After each batch, inspect evidence, reconcile actual tokens and decide whether another batch is useful. Separate semantic intent errors from execution defects. Later development batches should contain 5-10 cases, with budgets based on observed tool-loop costs. Do not immediately run 150 trials per model. Preserve the current holdout split for frozen comparisons; the historical batch table describes the earlier suite.
 
 ### Evidence and document ownership
 
@@ -257,12 +251,12 @@ representative error per model. Do not name a winner before tests are run.
 
 ### B0 implementation result (2026-10-05)
 
-The local ledger was initialized with the user-reported 23,093-token baseline, a 250,000-token reserve and 100,000-token additional session ceiling. Only B0 is enabled, with zero allowance. No provider calls were made. All adapter variants and staged intent requests reserve the final transformed payload before transport. See [model setup](AI_MODEL_SETUP.md#token-budget-guard) for controls and recovery limits.
+The initial local ledger used an account-specific baseline, reserve and session ceiling; these values are not public setup defaults. B0 permitted zero provider calls. No provider calls were made in that implementation check. All adapter variants and staged intent requests reserve the final transformed payload before transport. See [model setup](AI_MODEL_SETUP.md#token-budget-guard) for controls and recovery limits.
 
 <!-- SIX_STAGE_V2_START -->
 ## Six-stage evaluation suite v2
 
-Generated from [v2/cases.json](../evals/assistant/v2/cases.json). **55 English cases: 44 development and 11 reserved holdout cases. SA-034 and SA-051 to SA-055 (preparation, repeated steps, layer descriptions) were added on 2026-11-03 with intent contract version 2. The offline controller runner executes 37 development cases; 27 controller development cases have one-shot live-model evidence from contract version 1 (including a disclosed stage-path scoring correction), which must be rerun for version 2. The extension cases use no model: SA-007 runs a mocked interpreter, and SA-016/023/024/026 run the real interface against the live API in fixture mode.** Existing B1-B4 results are historical evidence, not v2 scores.
+Generated from [v2/cases.json](../evals/assistant/v2/cases.json). **55 English cases: 44 development and 11 reserved holdout cases. SA-034 and SA-051 to SA-055 (preparation, repeated steps, layer descriptions) were added on 2026-11-03 with intent contract version 2. The offline runner selects 32 controller and 5 adapter development cases; 7 development cases remain planned. Historical contract version 2 live results were 31/32 development and 7/9 executed holdouts, with two critical violations corrected afterwards; these results are recorded in AI_EXPERIMENTS.md and do not qualify contract versions 3-4. The extension cases use no model: SA-007 runs a mocked interpreter, and SA-016/023/024/026 run the real interface against the live API in fixture mode.** Existing B1-B4 results are historical evidence, not v2 scores.
 
 41 cases use existing controller primitives, 5 use implemented history/browser/grounding adapters, and 9 require future capabilities. The v2 offline runner supports controller fixtures plus five conversation/browser adapters and runs only development cases. The old runner only accepts AI-xxx cases and must not be used to claim SA-xxx results.
 
@@ -282,7 +276,7 @@ Critical violations include unauthorized writes, stale/replayed approval accepta
 
 ### Case matrix
 
-Readiness: **C** = controller primitives exist; **A** = implemented conversation/browser adapter; **P** = planned capability. Runtime results live in external reports, not mutable case definitions. Holdouts remain reserved; blocked cases are reported separately.
+Readiness: **C** = controller primitives exist; **A** = implemented conversation/browser adapter; **P** = planned capability. Runtime results live in external reports, not mutable case definitions. Holdout assignments are excluded from the offline development runner; historical live results remain in the experiment record. Blocked cases are reported separately.
 
 | Case / split | Focus | User request | Setup / injected event | Acceptance | Readiness |
 | --- | --- | --- | --- | --- | --- |

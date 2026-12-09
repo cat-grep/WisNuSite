@@ -31,7 +31,7 @@ Fill in the provider(s) you test; keys are never pasted into chat or committed:
 - `AI_EVAL_PROVIDER`: `openai` (default), `anthropic` or `gemini`; selects which alias the one
   adapter calls. No model is silently selected.
 - For Claude, prefer a dedicated Anthropic Console workspace with a monthly spend limit;
-  unlike the request and token ceilings below, that is a hard dollar cap.
+  verify which billing limits the account actually enforces; local token limits are not an account-wide dollar cap.
 - `LITELLM_MASTER_KEY`: a separate random gateway credential. Generate locally with
   `node -e "console.log('sk-'+require('node:crypto').randomBytes(32).toString('hex'))"`.
 - `LITELLM_IMAGE`: setup defaults to `ghcr.io/berriai/litellm:main-stable`.
@@ -120,7 +120,7 @@ independent human review. Freeze settings before running the holdout split.
 
 ## 5. Provider differences
 
-Both providers use the same adapter, gateway, transcript, tool schemas, simulator,
+The providers use the same adapter, gateway, transcript, tool schemas, simulator,
 scorer and limits; the gateway translates the request format. The description
 experiments (`litellm-described.cjs` B, `litellm-typed.cjs` C; see
 [description experiment](AI_EXPERIMENTS.md#description-experiments-and-deferred-typed-id-proposal)) follow `AI_EVAL_PROVIDER` too.
@@ -150,27 +150,16 @@ experiments (`litellm-described.cjs` B, `litellm-typed.cjs` C; see
 - Reports record `provider` and adapter name (`litellm-openai`, `litellm-anthropic`,
   `litellm-gemini`).
 
-### Model choice
+### Model choice and data handling
 
-| Use | Claude | Note |
-| --- | --- | --- |
-| Development and smoke tests | Claude Haiku 4.5 (`claude-haiku-4-5-20251001`) | Lowest cost current Claude with tool use; comparable role to GPT-5.4 mini |
-| Quality comparison, final candidate | Claude Sonnet 5 (`claude-sonnet-5`) | Proposed default for the assistant |
+Choose an exact provider/model ID available to your own account; freeze it for a comparative
+run and record the gateway image digest. Model names in [AI experiments](AI_EXPERIMENTS.md)
+identify historical configurations, not current price, availability or quality recommendations.
+No free quota or provider credit is included with this project.
 
-The Anthropic API has no daily free allowance; usage is billed from purchased credits.
-Providers with daily complimentary or free usage, at the time of writing (verify the
-current terms and limits in each dashboard):
-
-- **OpenAI**: complimentary daily tokens when the project shares inputs and outputs
-  with OpenAI (already applied to the first baseline). Fixtures here are synthetic, but
-  read the data-sharing terms before enabling it.
-- **Google Gemini API**: a free tier with per-minute and per-day request limits for
-  some models (typically the Flash and Flash-Lite families). Free-tier prompts may be used
-  to improve Google products; the fixtures here are synthetic. Configured as above.
-
-| Use | Gemini | Note |
-| --- | --- | --- |
-| Free-tier development and smoke tests | A current Flash-Lite or Flash model with a free tier in AI Studio | Pick the exact ID from AI Studio's model list and rate-limit page; prefer a stable (non-preview) ID for comparisons |
+Review the selected provider's current retention, training/data-sharing and billing settings
+before sending prompts, layer metadata or user notes. The evaluation fixtures are synthetic;
+that does not establish permission to send real research data. See [Dataset rights](DATA_RIGHTS.md).
 
 ## Use the gateway from the application
 
@@ -213,10 +202,14 @@ Offline commands:
 npm run check:eval-budget
 node scripts/assistant_budget.cjs status
 # First initialization only; never overwrite an existing ledger:
-node scripts/assistant_budget.cjs init 23093
+node scripts/assistant_budget.cjs init <current-account-usage-tokens>
 ```
 
-The example baseline is historical: use fresh account usage for a new installation. The current ledger is initialized for 2026-10-05 UTC with only B0: 0 tokens. AI_EVAL_BATCH selects an already-approved ledger batch; setting it alone does not grant allowance. Batch caps must be explicitly added after reviewing results and current account usage. B1 subsequently completed (3/3; 3,712 tokens); its allowance is closed at actual usage. B2 subsequently completed (13/13; 17,398 tokens), with its allowance closed at actual usage. B3 subsequently completed (4/4 automatic staged checks; 5,300 tokens) with simulated plan approval. Its allowance is also closed at actual usage. B4 also completed (8/8 new phrasing/dialogue cases, 10 calls, 13,224 tokens); its allowance is closed. In the 2026-11-03 cycle, V2E (v2 rerun after the explanation rewrite: 27/27, 34,846 tokens) and V2F (v2 rerun through the Python controller bridge: 27/27, 34,697 tokens) are complete. No further batch is enabled.
+Replace the placeholder with reconciled usage for the current UTC cycle; do not copy a
+historical baseline. The repository does not distribute or report your local ledger.
+AI_EVAL_BATCH selects an already-approved batch; setting it alone grants no allowance.
+Keep account quota and billing records outside Git. Historical experiment request/token
+measurements are in [AI experiments](AI_EXPERIMENTS.md), not a current execution queue.
 
 Reservations use UTF-8 bytes of the final JSON request plus 4,096 framing tokens and maximum output. This deliberately conservative text-request estimate is not an exact tokenizer or billing guarantee and can block a batch even if expected actual consumption is smaller. Do not automatically increase caps to bypass it. Actual input plus output settles the reservation; cache and reasoning breakdowns are not added twice, following the [OpenAI usage schema](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create). An actual input/output bound violation records usage and blocks further calls.
 

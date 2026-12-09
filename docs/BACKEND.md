@@ -379,7 +379,11 @@ worker service. Restart recovery marks queued/running jobs failed; it does not
 resume them. PostgreSQL stores job state and immutable completed run data.
 The SVG frontend consumes viewport PNG images, not MVT or XYZ raster tile endpoints.
 Lucide changes are frontend assets only and do not alter API or calculation contracts.
-See [Development](DEVELOPMENT.md#known-gaps) for remaining release work.
+See [Development](DEVELOPMENT.md#known-gaps) for remaining release work. Dataset permissions are
+not enforced by the API: catalog, geometry/attributes, rendering, cell queries and exports can
+expose imported data or derivatives. Removing a layer from the interface or hiding a run does
+not restrict direct endpoint access. Use a separate cleared demo database and follow
+[Dataset rights](DATA_RIGHTS.md) before hosting a populated service.
 
 # Run list visibility and optional search
 
@@ -396,7 +400,7 @@ cell endpoints still work for hidden runs.
 
 `GET /api/search?q=...` proxies Geoapify geocoding for Wisconsin. Configure
 `GEOAPIFY_API_KEY` in `.env`; without it the endpoint returns 503 with setup guidance.
-The provider key is never returned. See [search setup](../README.md#optional-address-search).
+The provider key is never returned. See [search setup](../README.md#optional-services).
 
 ## Search provider
 

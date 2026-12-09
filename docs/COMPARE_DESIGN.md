@@ -5,7 +5,7 @@ the recommended options below; the evaluation round for the assistant's comparis
 Reference documentation: [Backend](BACKEND.md#comparing-runs) and the
 [interface README](../frontend/README.md#comparing-runs).
 
-Two features share one new piece:
+Two user-facing features share the comparison engine:
 
 - **Comparison engine** (backend): compares two stored runs cell by cell and returns every number
   both features show.
@@ -17,7 +17,11 @@ Two features share one new piece:
 The rule from the rest of the application holds: every number in a chat answer or in the report
 comes from the engine, never from the model, so the chat and the report always agree.
 
-## What exists today
+## Baseline before implementation
+
+The following table records the starting point, not current availability. Difference maps,
+the Differences panel, comparison reports/downloads and the assistant on Compare are now
+implemented; the frontend/backend guides describe current behavior.
 
 | Piece | Today |
 | --- | --- |
@@ -26,8 +30,7 @@ comes from the engine, never from the model, so the chat and the report always a
 | Per-run exports | Result GeoTIFF, summary CSV, results by county or municipality (`exports.by_area`) |
 | Assistant | Works on the Map page only; the chat panel sits inside the Map page and is hidden on Compare |
 
-What is missing is the comparison itself: nothing yet says which cells changed, by how much,
-where, or because of which input.
+The design below addressed the baseline gap: which cells changed, by how much, where and why.
 
 ## Things the design has to handle
 
@@ -209,7 +212,7 @@ development cases (run references, area rankings, why questions, view and report
 before. Because the answers are read-only, a case passes only if every number in the answer
 equals the engine's, which the harness can check exactly.
 
-## Build order
+## Implementation sequence and remaining evaluation
 
 1. **Engine and API**, with tests on small synthetic grids (each class, different analysis
    areas, different maxima, changed data versions, attribution adding up). Checked against two
@@ -218,9 +221,10 @@ equals the engine's, which the harness can check exactly.
 3. **Report and downloads**, built from the same engine output.
 4. **Assistant**: shared chat panel, contract v4, new cases, offline then one live batch.
 
-Steps 1–3 need no model and no budget; step 4 needs one live batch (about 30–40K tokens).
+Implementation is complete. A new live evaluation of comparison intents remains pending;
+the historical estimate of 30–40K tokens is not authorization or a current spending allowance.
 
-## Decisions for the owner
+## Adopted design decisions
 
 | Question | Recommendation |
 | --- | --- |

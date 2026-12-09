@@ -5,6 +5,9 @@ backend. Start the stack with `docker compose up -d --build --wait db api fronte
 and open http://localhost:8080. Opening `index.html` directly does not connect to the
 API. `FRONTEND_PORT` overrides the host port. The interface language is English.
 See the [backend guide](../docs/BACKEND.md) for the API and calculation rules.
+The interface has no user authentication. Research data, attribute access, exports and printed
+reports require separate source-permission review before public hosting; see
+[Dataset rights](../docs/DATA_RIGHTS.md). Hiding a layer or run is not an access-control mechanism.
 
 ## Code structure
 
@@ -64,7 +67,7 @@ the database and is shared within this deployment (no user accounts yet). Closin
 panel only removes it from the map, not from history.
 
 The upper-right Search icon uses optional Geoapify geocoding; configure the server
-key as described in [search setup](../README.md#optional-address-search).
+key as described in [search setup](../README.md#optional-services).
 The header Print button (beside Save, or Ctrl/Cmd+P) opens a print preview: A4 or
 Letter, landscape or portrait, current view or whole analysis area, legend, result
 summary and sources. On the Compare page it prints the comparison report (see
