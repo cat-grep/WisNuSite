@@ -1,14 +1,6 @@
 # WisNuSite — AI-assisted nuclear siting screening for Wisconsin
 
-WisNuSite is a web GIS for exploring and screening the geographic data behind nuclear siting
-questions in Wisconsin. Residents can overlay infrastructure, population density and sensitive
-facilities, inspect any 100 m cell and check where each layer comes from. Analysts can prepare
-layers (threshold, buffer, rasterize), run weighted overlays on a statewide 100 m grid, and compare
-runs with a full record of how every result was made. An optional AI assistant carries out the same
-steps from plain-language requests, and every change waits for the user's approval.
-
-Results are relative screening outcomes under stated assumptions. They are not licensing,
-engineering or site-selection conclusions.
+Nuclear energy siting studies integrate numerous geospatial datasets, yet static screening maps make it difficult to explore how analytical assumptions influence spatial outcomes. WisNuSite is an interactive web GIS developed to make the screening model itself, rather than simply the resulting map, the object of exploration. The system integrates 55 geospatial datasets within a reproducible statewide screening framework using a 100-meter analysis grid. Users can explore source data, prepare spatial layers, define exclusion criteria, perform weighted overlays, inspect individual cell contributions, and compare alternative scenarios with documented inputs and data lineage. An optional conversational AI assistant translates natural-language requests into user-approved actions using the same analytical services as the manual interface. Built with PostGIS, FastAPI and a browser-based mapping interface, WisNuSite supports accessible, transparent and reproducible spatial screening while facilitating exploratory analysis rather than definitive site recommendations or regulatory determinations.
 
 **Technologies:** HTML/CSS/JavaScript, nginx, Python/FastAPI, PostgreSQL/PostGIS, GDAL/NumPy,
 LiteLLM, Geoapify, Docker Compose, pytest/Playwright.
