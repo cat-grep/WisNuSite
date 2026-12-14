@@ -51,7 +51,7 @@ function layerKind(l){
 function layerSymbol(l){
  const {kind,label}=layerKind(l),c=esc(l.color);
  const shape={
-  point:`<circle cx="7" cy="7" r="4.5" fill="${c}" stroke="#fff" stroke-width="1"/>`,
+  point:`<circle cx="7" cy="7" r="4.5" fill="${c}" stroke="#595959" stroke-width=".75"/>`,
   line:`<path d="M1.5 11 L12.5 3" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/>`,
   polygon:`<rect x="1.5" y="2.5" width="11" height="9" rx="1.5" fill="${c}" fill-opacity=".55" stroke="${c}" stroke-width="1.4"/>`,
   grid:`<rect x="1" y="1" width="5.5" height="5.5" fill="${c}"/><rect x="7.5" y="1" width="5.5" height="5.5" fill="${c}" fill-opacity=".3"/><rect x="1" y="7.5" width="5.5" height="5.5" fill="${c}" fill-opacity=".3"/><rect x="7.5" y="7.5" width="5.5" height="5.5" fill="${c}"/>`,

@@ -20,6 +20,7 @@ RESULT_COLORS = {'excluded': (82, 82, 82, 215), 'no_data_line': (115, 115, 115, 
 RAMP = np.array([(255, 255, 255), (222, 235, 247), (198, 219, 239), (158, 202, 225), (107, 174, 214),
                  (66, 146, 198), (33, 113, 181), (8, 81, 156), (8, 48, 107)], np.float32)
 ELIGIBLE = (66, 146, 198)  # unscored runs (Exclude only): one mid blue
+POINT_OUTLINE = (89, 89, 89)  # thin dark grey ring around point symbols, drawn at the layer's opacity like the fill
 HATCH_SPACING, HATCH_WIDTH = 7, 2  # px, diagonal lines on the output image
 VALUE_RAMP = np.array([(250, 240, 205), (232, 173, 116), (190, 94, 74), (110, 40, 62)], np.float32)
 
@@ -91,6 +92,28 @@ def dilate(mask, radius):
     return grown
 
 
+def point_symbols(mask, radius):
+    """Disks with a 1 px ring around each point: (disk pixels, ring pixels). Where points overlap, the later
+    one lies on top, so neighbours stay separate symbols instead of merging into one blob."""
+    rows, columns = np.nonzero(mask)
+    order = np.arange(rows.size)
+    top, ring = np.full(mask.shape, -1), np.zeros(mask.shape, bool)
+    height, width = mask.shape
+    outer = radius + 1
+    for dy in range(-outer, outer + 1):
+        for dx in range(-outer, outer + 1):
+            distance = dx * dx + dy * dy
+            if distance > outer * outer + outer:
+                continue
+            r, c = rows + dy, columns + dx
+            keep = (r >= 0) & (r < height) & (c >= 0) & (c < width)
+            r, c, index = r[keep], c[keep], order[keep]
+            above = index > top[r, c]
+            top[r[above], c[above]] = index[above]
+            ring[r[above], c[above]] = distance > radius * radius + radius
+    return (top >= 0) & ~ring, ring
+
+
 def stroke_radius(row, point_size, line_width):
     """Symbol growth in pixels: points become disks, lines get thicker; polygons stay as filled."""
     if row['geometry_type'] == 'point':
@@ -153,7 +176,12 @@ def layer_image(row, bbox, width, height, color, opacity, point_size=6, line_wid
         rgba[..., :3] = ramp((np.nan_to_num(values) - low) / ((high - low) or 1), VALUE_RAMP).astype(np.uint8)
         rgba[..., 3] = np.where(valid, alpha, 0)
         return png(rgba)
-    shape = dilate(shape, stroke_radius(row, point_size, line_width))
+    radius = stroke_radius(row, point_size, line_width)
+    if row['geometry_type'] == 'point':
+        shape, ring = point_symbols(shape, radius)
+        rgba[ring] = (*POINT_OUTLINE, alpha)
+    else:
+        shape = dilate(shape, radius)
     rgba[shape] = (*rgb, alpha)
     return png(rgba)
 

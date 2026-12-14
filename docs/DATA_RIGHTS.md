@@ -4,6 +4,40 @@ Reviewed 2026-12-08. The [MIT license](../LICENSE) covers project-owned code and
 It does not relicense third-party datasets, imagery, service responses or derived products.
 The repository distributes filenames, citations and authored metadata, not the research datasets.
 
+## Planned public source-layer package
+
+Scope agreed 2026-12-14: provide every imported source layer whose exact-edition rights permit
+redistribution, rather than limiting the release to a small synthetic demonstration. A read-only
+inventory of the working database on that date found 55 source catalog layers and 61 prepared
+layers; total database size was approximately 1,858 MB, including private application state and
+historical tables. This is not the size of the future distributable package.
+
+The public package has not been built or cleared. The existing 56-row research inventory and
+license-review CSV are inputs to review, not an export allowlist. Release decisions must be keyed
+to actual database layer IDs and selected version IDs so names or later re-imports cannot silently
+change the contents. Review administrative boundaries and the analysis grid as dependencies too.
+
+- Include all cleared source geometry, safe attributes and cleared analysis raster representations,
+  with publisher attribution, exact-edition license evidence, processing history and checksums.
+- For each source, distinguish approved, awaiting evidence and restricted; record the reason for
+  an omission and a publisher acquisition link. Unverified does not mean permanently excluded.
+- Build a fresh distribution database using an explicit allowlist. Do not copy the full research
+  dump and merely hide restricted layers: earlier imports, derived tables and registry records
+  can retain those data. The private handoff exporter is not a public-release exporter.
+- Exclude the 61 user-prepared layers by default, along with user scenarios, runs/results, notes,
+  assistant usage, workspace state and local paths. Any future published example output needs a
+  separate dependency and rights review.
+- Version the data package separately from code and provide a compatible code revision, a manifest,
+  restore instructions and a clean-install verification. Publish large data files as release assets
+  or at a dedicated data repository, not in the source Git history. GitHub Release assets must each
+  be below 2 GiB; measure the final compressed package and split it if necessary, then verify every
+  part before restore ([GitHub limits](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases)).
+
+Before calling the package complete, compare its source list with all 55 database sources, account
+for every omission, check fields for personal information, restore into a new database and verify
+that catalog, preparation and overlay work without any excluded research inputs. Existing research
+data and the working database remain unchanged during packaging.
+
 The [review register](../config/data_license_review.csv) covers every one of the 56 import
 inventory rows. It is a review aid, not a redistribution allowlist. Most rows still need the
 terms for the exact downloaded edition; a government publisher, HIFLD label, public URL or

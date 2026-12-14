@@ -68,7 +68,7 @@ Map images are rendered for the browser's current view in Web Mercator, which ma
 linearly onto the SVG map. Masks show the share of 1-cells under each pixel (with a
 minimum opacity so thin lines stay visible). When zoomed in beyond the
 100 m grid, vector layers are drawn from their features instead. Point layers are
-always drawn from their features, as round symbols of the chosen size at every zoom.
+always drawn from their features, as round symbols of the chosen size with a 1 px dark grey outline (at the layer opacity) at every zoom.
 
 ## Preparation tools
 
@@ -346,6 +346,7 @@ show the same sentences. The first comparison of a statewide pair reads every in
   `voltage > 115` excludes them naturally; conditions such as `< 115` would not.
 - `Wetlands` (NLCD) and `Slope` rasters are valid only inside Wisconsin, so
   derived layers from them are NoData outside the state.
+- `Slope` holds percent rise (not degrees) and needs a threshold before overlay.
 - Some layers declare a generic geometry type; the catalog reports the dominant one.
 
 ## Tests

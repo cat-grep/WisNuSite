@@ -47,7 +47,7 @@ const MapPrint=(()=>{
  // Legend symbols follow the map: dots for points, strokes for lines, boxes for areas.
  function symbol(l){
   const style=`background:${escape(l.color)};opacity:${(l.opacity??100)/100}`;
-  if(l.geometry==='point'){const d=Math.max(1.4,Math.min(4.5,(l.pointSize||6)*.25));return `<i class="sym" style="${style};width:${d}mm;height:${d}mm;border-radius:50%"></i>`;}
+  if(l.geometry==='point'){const d=Math.max(1.4,Math.min(4.5,(l.pointSize||6)*.25));return `<i class="sym" style="${style};width:${d}mm;height:${d}mm;border-radius:50%;box-sizing:border-box;border:.15mm solid #595959"></i>`;}
   if(l.geometry==='line')return `<i class="sym line" style="border-top:${Math.max(.35,(l.lineWidth||1)*.26)}mm solid ${escape(l.color)};opacity:${(l.opacity??100)/100}"></i>`;
   return `<i class="sym box" style="${style}"></i>`;
  }

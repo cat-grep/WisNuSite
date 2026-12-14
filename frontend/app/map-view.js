@@ -1,8 +1,10 @@
 // Map: drawn layers and result, cell popups, side panels and place search.
 const MapView=(()=>{
+// Layer images are cached by URL for a day: raise this when the server draws symbols differently.
+const SYMBOL_VERSION=3;
 function renderMapLayers(){
  const items=state.layers.filter(l=>l.visible&&catalog.has(l.layerId)).reverse().map(l=>({key:[l.id,l.color,l.opacity,l.pointSize,l.lineWidth].join('|'),
-  src:(bbox,w,h)=>`/api/catalog/${encodeURIComponent(l.layerId)}/render.png?bbox=${bbox}&width=${w}&height=${h}&color=${encodeURIComponent(l.color)}&opacity=${l.opacity}&size=${l.pointSize??6}&line=${l.lineWidth??1}`}));
+  src:(bbox,w,h)=>`/api/catalog/${encodeURIComponent(l.layerId)}/render.png?bbox=${bbox}&width=${w}&height=${h}&color=${encodeURIComponent(l.color)}&opacity=${l.opacity}&size=${l.pointSize??6}&line=${l.lineWidth??1}&v=${SYMBOL_VERSION}`}));
  if(result&&resultVisible)items[resultOnTop?'push':'unshift']({key:'run-'+result.run.run_id,src:(bbox,w,h)=>`/api/runs/${result.run.run_id}/render.png?bbox=${bbox}&width=${w}&height=${h}`});
  BoundaryMap.setOverlays(items);
  renderLegend();

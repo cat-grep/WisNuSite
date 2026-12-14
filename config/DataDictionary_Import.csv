@@ -26,7 +26,7 @@ Population Center (administrative boundary),https://doa.wi.gov/Pages/LocalGovtsG
 Floodplain,https://www.datalumos.org/datalumos/project/239971/version/V1/view,WI_Merged_Floodplains_100yrs_EPSG3071.geojson,WI_Merged_Floodplains_100yrs_EPSG3071.tif,FEMA,
 HIFLD OPEN Flood Hazard Zones,HIFLD OPEN Flood Hazard Zones,flood-hazard-zones-1-geojson-EPSG3071-ClipWI.geojson,,"HIFLD, FEMA, DHS",
 Topographical Risks - Karst,https://pubs.usgs.gov/of/2014/1156,USKarstMap_Carbonates48_EPSG3071_Clipped.geojson,,USGS,
-Slope,https://tnmaccess.nationalmap.gov/api/v1/products,,USGS_WI_DEM_EPSG3071_Slope_12_ClipWI.tif,USGS,
+Slope,https://tnmaccess.nationalmap.gov/api/v1/products,,USGS_WI_DEM_EPSG3071_Slope_ClipWI.tif,USGS,
 Commercial Airports,https://data-wisdot.opendata.arcgis.com/datasets/WisDOT::airport-reference-points/explore?location=44.680738%2C-89.849325%2C7,DDOG_53_Airport_Reference_Points_EPSG3071_ClipWI_CommercialOnly.geojson,,Wisconsin Department of Transportation-Airport References Points (ARP)(Commercial only) ,
 Chemical Facilities - ChemicalDataReporting_Manufacturer,https://www.epa.gov/chemical-data-reporting/access-cdr-data,2024_CDR_WI_Manufacturing_Facilities_EPSG3071.geojson,,EPA_CDR_Manufacturer ,
 Chemical Facilities - NationalEmissionsInventory,,EPA_NEI_2020_Selected_EPSG3071.geojson,,EPA_NEI,
