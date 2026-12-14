@@ -1,0 +1,66 @@
+# Isolated public-data install. Always use -p wisnusite-public with this file.
+# No research data directory, provider credentials or host database ports are mounted.
+x-api: &api
+  build: ./backend
+  environment:
+    PGHOST: db
+    PGPORT: "5432"
+    PGDATABASE: ${POSTGRES_DB:-nuclear_siting}
+    PGUSER: ${POSTGRES_USER:-nuclear_siting}
+    PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+
+services:
+  db:
+    image: postgis/postgis:17-3.5
+    platform: linux/amd64
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-nuclear_siting}
+      POSTGRES_USER: ${POSTGRES_USER:-nuclear_siting}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - public_postgres_data:/var/lib/postgresql/data
+      - ./database/init:/docker-entrypoint-initdb.d:ro
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    <<: *api
+    volumes:
+      - ./config/catalog:/config/catalog:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=8)"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:${PUBLIC_FRONTEND_PORT:-8088}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  data:
+    <<: *api
+    profiles: [tools]
+    volumes:
+      - ./scripts:/release:ro
+      - ./config/public_data_policy.json:/policy.json:ro
+      - ./data/processed/public-release:/package:ro
+    command: [python, /release/public_data.py, verify]
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  public_postgres_data:

@@ -6,6 +6,7 @@
 secrets/
 # The owner's working data dictionary (with local source paths)
 config/*.local.csv
+config/*.local.json
 
 # Downloaded datasets, database exports, generated outputs
 data/*
@@ -15,6 +16,9 @@ data/processed/
 backups/
 *.dump
 *.log
+# Downloaded public release assets also stay out of source history.
+/wisnusite-public-data-*.tar.gz
+/wisnusite-public-data-*.tar.gz.sha256
 
 # Development tools
 node_modules/

@@ -1,8 +1,0 @@
-{
-  "dataset_id": "hospitals",
-  "vector": "hospitals-3-geojson_EPSG3071_ClipWI.geojson",
-  "target_srid": 3071,
-  "resolution": 100,
-  "reference_raster": "WI_AP1000_20mi_EPSG3071.tif",
-  "rasterize": {"all_touched": false}
-}

@@ -7,3 +7,5 @@
 *.png binary
 *.xlsx binary
 *.docx binary
+# Public packages pin the exact policy bytes across Windows/Linux checkouts.
+config/public_data_policy*.json text eol=lf

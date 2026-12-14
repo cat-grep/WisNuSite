@@ -39,15 +39,38 @@ See [Dataset rights](docs/DATA_RIGHTS.md) and the [per-dataset review register](
 Each dataset remains under its publisher's terms. The import inventory has 56 rows; the documented
 research catalog has 55 layers. Neither is a redistributable data package.
 
+A separate **reviewed public-data package** now has a conservative policy covering every actual
+source layer. The v3 candidate follows the owner's explicit decisions: 46 source layers and
+three reference boundary datasets are selected; nine sources and municipal boundaries are omitted.
+One additional inventory include has no distinct database layer. For 42 selected sources, publisher
+license evidence remains unrecorded; owner selection is recorded separately from license clearance.
+See [Public data installation](docs/PUBLIC_DATA.md) for
+the exact scope, attribution and omissions; a local candidate exists, but release assets have
+not been published by this change. The code's MIT license does not replace these data terms.
+TIGER/Line® is a registered trademark of the U.S. Census Bureau; its boundaries are statistical,
+not legal land descriptions. Census data are attributed to the U.S. Census Bureau.
+
 - [config/DataDictionary_Import.csv](config/DataDictionary_Import.csv) lists the datasets used, their
   publishers, source links and the file names the importer expects.
 - [config/catalog/layer_metadata.csv](config/catalog/layer_metadata.csv) holds the documentation shown
   in each layer's Information card.
 - To use your own data, put the files in `data/`, describe them in a dictionary CSV (template:
-  [DataDictionary_Import.example.csv](config/DataDictionary_Import.example.csv)) and run the importer;
+  [CSV template in the import guide](docs/DATA_IMPORT.md#importing-your-own-datasets)) and run the importer;
   see [Data import](docs/DATA_IMPORT.md).
 
 ## Quick start
+
+For the reviewed data package, follow [the public installation guide](docs/PUBLIC_DATA.md#user-installation).
+Its isolated `compose.public.yaml` uses a separate database and **http://localhost:8088**. Once
+code and the matching data package are downloaded and `.env` is configured, restore/start with:
+
+```sh
+docker compose -p wisnusite-public -f compose.public.yaml run --build --rm data python /release/public_data.py verify
+docker compose -p wisnusite-public -f compose.public.yaml run --rm data python /release/public_data.py restore
+docker compose -p wisnusite-public -f compose.public.yaml up -d --build --wait api frontend
+```
+
+The package is optional: the workflow below imports separately acquired research inputs.
 
 Requirements: Docker Desktop (Windows or macOS) or Docker Engine with the Compose plugin (Linux).
 The database image is amd64; Apple Silicon runs it under emulation, which is slower.
@@ -96,7 +119,7 @@ application ready for public hosting.
 
 ## Architecture
 
-![Current architecture](docs/SystemArchitecture_current.png)
+![WisNuSite system architecture](docs/SystemArchitecture.png)
 
 | Component | Implementation |
 | --- | --- |
@@ -108,8 +131,9 @@ application ready for public hosting.
 | AI | Optional LiteLLM gateway to OpenAI, Anthropic Claude or Google Gemini models |
 | Deployment | Docker Compose, local; tested on Windows 11 amd64 |
 
-The source of the diagram is [docs/SystemArchitecture_current.html](docs/SystemArchitecture_current.html);
-[SystemArchitecture.png](SystemArchitecture.png) is the original proposal diagram.
+The maintained diagram is [docs/SystemArchitecture.png](docs/SystemArchitecture.png).
+It shows the research import workflow and optional external services; the isolated public-data
+installation uses the selected package and leaves AI and address-search services unconfigured.
 
 ## Documentation
 
@@ -120,6 +144,7 @@ The source of the diagram is [docs/SystemArchitecture_current.html](docs/SystemA
 | [Data import](docs/DATA_IMPORT.md) | Batch import, validation, boundaries and source exceptions |
 | [Data layers](data/README.md) | What goes in `data/` and what to record for each dataset |
 | [Dataset rights](docs/DATA_RIGHTS.md) | Source-specific licensing evidence, unresolved permissions and derived-data handling |
+| [Public data installation](docs/PUBLIC_DATA.md) | Approved data package, Docker installation, first analysis, export/restore and omissions |
 | [Development](docs/DEVELOPMENT.md) | Developer setup, tests, backup and restore, maintenance |
 | [Feature specification](docs/SYSTEM_FEATURES.md) | Interface, shared UI and AI operations, analysis model and rules |
 | [Comparing runs](docs/COMPARE_DESIGN.md) | Comparison engine, assistant on the Compare page, comparison report |

@@ -19,7 +19,15 @@ docker compose --profile tools run --rm gis python3 /scripts/import_all.py --loa
 
 ### Importing your own datasets
 
-Start from `config/DataDictionary_Import.example.csv`. One row is one dataset:
+Create a UTF-8 file such as `config/MyDatasets.local.csv` using this template. One row is one
+dataset; names and links below are placeholders. Local CSV files are ignored by Git:
+
+```csv
+Dataset Name,Data Source (URL),Vector File Path,Raster File Path,Publisher
+Example hospitals,https://example.org/hospitals,my_hospitals.geojson,,Example State Agency
+Example protected areas,https://example.org/protected-areas,protected_areas.shp,protected_areas.tif,Example Federal Agency
+Example population density,https://example.org/population,,population_density.tif,Example Research Lab
+```
 
 | Column | Meaning |
 | --- | --- |
@@ -41,8 +49,8 @@ path is ignored; the name must match exactly one file). Save the CSV as UTF-8 un
 then check and load it:
 
 ```powershell
-docker compose --profile tools run --rm gis python3 /scripts/import_all.py --check --dictionary /config/MyDatasets.csv
-docker compose --profile tools run --rm gis python3 /scripts/import_all.py --load --dictionary /config/MyDatasets.csv
+docker compose --profile tools run --rm gis python3 /scripts/import_all.py --check --dictionary /config/MyDatasets.local.csv
+docker compose --profile tools run --rm gis python3 /scripts/import_all.py --load --dictionary /config/MyDatasets.local.csv
 ```
 
 Every input must carry a CRS; rasters without NoData follow `nodata_when_missing`. Add a row to
@@ -107,9 +115,28 @@ A total of 18 tests passed.
 
 Individual-layer configuration below remains for debugging and existing workflows.
 It supports a vector plus single-band raster, raster-only input, and vector-only
-input with automatic rasterization. The first example is
-`config/import-national-parks.json`; its rules do not automatically apply to the
-entire dictionary.
+input with automatic rasterization. For batch troubleshooting, prefer `--only` with the exact
+dictionary name. For a standalone import, save the following example as
+`config/import-layer.local.json`; these source-specific rules do not apply to the entire dictionary:
+
+```json
+{
+  "dataset_id": "national_parks",
+  "vector": "fedlanp010g_EPSG3071_ClipWI.geojson",
+  "raster": "fedlanp010g_EPSG3071_ClipWI.tif",
+  "target_srid": 3071,
+  "resolution": 100,
+  "reference_raster": "WI_AP1000_20mi_EPSG3071.tif",
+  "resampling": "near",
+  "raster_semantics": "Categorical source raster; preserve source NoData=0. Not a coverage fraction.",
+  "expected_source_nodata": 0
+}
+```
+
+Acquire the source files and reference raster separately. This research-import example does not
+grant permission to redistribute National Parks data. The owner confirmed that the actual source
+was internally provided between agencies and cannot be published; it and all derivatives remain
+excluded from the public package. No public acquisition URL is provided for this source.
 
 ## Single-source modes
 
@@ -131,16 +158,16 @@ and may expand boundary effects. Small polygons may burn no cells under the defa
 This is not fractional coverage, distance or an exclusion buffer. Overlaps stay 1
 rather than accumulating counts. Attribute-based burning is not provided.
 
-Hospital point-layer example (prepare first; add `--load` after review):
+Hospital point-layer example using the batch dictionary (checks only; add `--load` after review):
 
 ```powershell
-docker compose run --rm gis python3 /scripts/import_layer.py /config/import-hospitals.json
+docker compose --profile tools run --rm gis python3 /scripts/import_all.py --check --only Hospitals
 ```
 
 ## Validate and prepare first
 
 ```powershell
-docker compose run --rm gis python3 /scripts/import_layer.py /config/import-national-parks.json
+docker compose --profile tools run --rm gis python3 /scripts/import_layer.py /config/import-layer.local.json
 ```
 
 Sources are read-only under `/source`. Each run creates `vector.gpkg`, `raster.tif`
@@ -172,7 +199,7 @@ type and count checks. AREA/PERIMETER attributes are not automatically recalcula
 Confirm `db` is healthy:
 
 ```powershell
-docker compose run --rm gis python3 /scripts/import_layer.py /config/import-national-parks.json --load
+docker compose --profile tools run --rm gis python3 /scripts/import_layer.py /config/import-layer.local.json --load
 ```
 
 The command repeats checks/preprocessing and imports vectors through GDAL's

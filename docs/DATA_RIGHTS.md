@@ -4,7 +4,73 @@ Reviewed 2026-12-08. The [MIT license](../LICENSE) covers project-owned code and
 It does not relicense third-party datasets, imagery, service responses or derived products.
 The repository distributes filenames, citations and authored metadata, not the research datasets.
 
-## Planned public source-layer package
+## URL recheck and owner review (2026-12-14)
+
+The single [review register](../config/data_license_review.csv) now combines the original licensing
+register and the subsequent URL/owner review. It preserves all 56 entries and owner decisions;
+55 entries map to current database sources. Original publisher, source URL, licensing status,
+action and review date are retained in `publisher`, `inventory_source_url` and `legacy_*` columns.
+The URL review's earlier export status is retained in `url_review_export_status`; the
+`current_export_status` column reflects the current release policy.
+See [configuration files](../config/README.md) for the maintained workflow and historical hashes.
+`HIFLD OPEN Flood Hazard Zones` is an inventory-only row, not a second source in the
+current database, and shares its link with Floodplain.
+
+Checks covered 43 distinct HTTP(S) source URLs and 10 ArcGIS item records. HTTP success alone
+does not establish source identity or rights. HTTP 403, temporary server errors and connection
+failures mean automated access was not established, not that a dataset is unavailable to people
+or prohibited from redistribution. Four supplied source cells are blank; Ethanol Plants contains
+a label rather than a URL. Suggested links are candidates for confirmation, not replacements
+silently made to the working import dictionary or UI metadata.
+
+| Inventory label | What the supplied link identifies | Suggested correction to verify against the imported edition |
+| --- | --- | --- |
+| Farmland Preservation Zoning Districts | STATEWIDE_AEA_gdb | ArcGIS search found STATEWIDE_FP_ZON_gdb, item `c843a7456cbd4fc8ae639234a777fd1d` |
+| Farmland Preservation Plan Areas | STATEWIDE_FP_AGRMNT_gdb | STATEWIDE_FP_PLAN_gdb, item `b0d7276d1a8940c192e227dbdc2c34fc` |
+| Agricultural Enterprise Areas | STATEWIDE_FP_PLAN_gdb | STATEWIDE_AEA_gdb, item `cd0d86e2d6be42a3aaf73cd647cbf41e` |
+| AGRMNT Farmland Preservation Agreements | WI_DRAINAGE_DIST_gdb | STATEWIDE_FP_AGRMNT_gdb, item `ed687031e8d049f98d24ba880317446f`; the catalog also refers to another agreement item, so compare vintages |
+| Outstanding and Exceptional Lakes | Rivers and Streams item/layer, same URL as the Streams row | Lakes item `d61b92a431ed4903bfe8e0f98a6ee82d`, layer 7 |
+
+The Heritage Sites link is January 2026 release news, not a license page or proof of which local
+edition was imported. It does not resolve the earlier April/September filename/metadata conflict.
+Agency homepages, program pages and the DEM search API also need an exact product/edition link.
+The initial URL recheck distinguished these issues from the five-source v1 export approval.
+The subsequent owner decisions supersede that selection: HydroLAKES is excluded in v2.
+
+### DataLumos candidates
+
+There are **12 DataLumos-linked inventory rows representing 11 distinct projects**. The official
+[FAQ](https://www.icpsr.umich.edu/sites/datalumos/faqs) supports open reuse and describes Creative
+Commons licensing, but also recognizes restricted-access deposits. Thus DataLumos is useful
+positive evidence and a priority for review, rather than either automatic approval or rejection.
+The FAQ does not name the exact license of every project edition.
+
+Hospital, transmission-line, public/private-school, prison-boundary, college/university,
+refinery and power-plant project pages were readable through the web reader, including their
+titles and requested version. Critical Habitat, Floodplain and POL Terminals project pages were
+not retrieved in this review. Raw HTTP access returned anti-bot 403 responses for all 11 project
+URLs; hospital/transmission download-terms and hospital DDI metadata requests also returned 403.
+No login was attempted, download agreement accepted or data file downloaded. A separate suggested
+Ethanol Plants V1 project page was readable. Several project pages explicitly state that ICPSR
+distributes depositor material without independently checking it; preserve the project citation
+and examine the accompanying metadata before adopting a release decision.
+
+For each candidate, record the exact project/version DOI, the named license and its URL, the
+upstream use constraints (if any), attribution/modification requirements, and the reviewed local
+fields. An item with CC BY/CC0 or a public-domain statement and no conflicting upstream restriction
+can be considered for inclusion after matching it to the local source version. A need to sign in
+is not itself a redistribution restriction; keep any account details or screenshots containing
+personal information out of Git.
+
+Use the review register columns `owner_decision` (`include`, `exclude`, or `hold`),
+`owner_evidence_url` and `owner_reviewed_on` (YYYY-MM-DD) for the owner's decisions. Keep the
+actual license name and conditions in the review notes. These columns are a review record, not
+an executable allowlist: accepted changes must then be applied explicitly to the version-pinned
+`public_data_policy.json`, checked for safe attributes and tested in a newly generated package.
+The URL recheck itself did not change that policy or archive. The subsequent owner review has now
+been applied for v2; the research database and original v1 candidate are preserved.
+
+## Public source-layer package
 
 Scope agreed 2026-12-14: provide every imported source layer whose exact-edition rights permit
 redistribution, rather than limiting the release to a small synthetic demonstration. A read-only
@@ -12,10 +78,22 @@ inventory of the working database on that date found 55 source catalog layers an
 layers; total database size was approximately 1,858 MB, including private application state and
 historical tables. This is not the size of the future distributable package.
 
-The public package has not been built or cleared. The existing 56-row research inventory and
-license-review CSV are inputs to review, not an export allowlist. Release decisions must be keyed
-to actual database layer IDs and selected version IDs so names or later re-imports cannot silently
-change the contents. Review administrative boundaries and the analysis grid as dependencies too.
+A conservative local candidate is now built using [the release policy](../config/public_data_policy.json).
+The v3 candidate follows 47 inventory includes and nine excludes: 46 actual source layers and three
+reference boundaries are selected. One include has no distinct database layer. Nine sources,
+including the HydroLAKES subset formerly in v1, and municipal boundaries are omitted. For 42
+selected sources the owner supplied an include decision but no evidence URL or review date;
+their policy records `license: null` and does not claim independent publisher-license clearance.
+National Parks was subsequently confirmed by the owner to be internal agency-to-agency data
+that cannot be publicly redistributed. Its source/download URLs have been removed from public
+configuration and catalog documentation. It remains excluded, including all derivatives.
+The v3 candidate preserves the same selected payload as v2 and records this metadata correction.
+Older policies and candidates are retained only in ignored local release storage; do not publish
+those historical versions because their metadata predates the URL redaction.
+No package has been uploaded or published by this change. The existing 56-row research
+inventory and license-review CSV remain background; the version-pinned policy is the export
+allowlist. Names or later re-imports cannot silently change an approved version or field schema.
+See [Public data installation](PUBLIC_DATA.md) for contents, evidence, attribution and instructions.
 
 - Include all cleared source geometry, safe attributes and cleared analysis raster representations,
   with publisher attribution, exact-edition license evidence, processing history and checksums.

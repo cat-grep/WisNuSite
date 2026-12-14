@@ -7,10 +7,10 @@
 | `backend/` | FastAPI, analysis services, migrations and unit tests |
 | `frontend/` | English web interface, Nginx configuration and licensed Lucide assets |
 | `scripts/` | GIS import and verification commands |
-| `config/` | Shared import configuration and individual import examples |
+| `config/` | Import settings, data inventory, catalog metadata, consolidated rights review and release policies; see [configuration guide](../config/README.md) |
 | `database/init/` | Fresh-database PostGIS extension setup |
 | `docs/` | Architecture, feature specification, operation guides and the AI evaluation record |
-| `config/DataDictionary_Import.csv` | Import inventory with file names only (template: `DataDictionary_Import.example.csv`); a git-ignored `DataDictionary_Import.local.csv` beside it, if present, is used instead |
+| `config/DataDictionary_Import.csv` | Import inventory with file names only ([CSV template](DATA_IMPORT.md#importing-your-own-datasets)); a git-ignored `DataDictionary_Import.local.csv` beside it, if present, is used instead |
 | `compose.yaml`, `.env.example` | Reproducible local service configuration without credentials |
 | `package.json`, `package-lock.json` | Development-only browser test dependencies; not needed to run Docker services |
 
